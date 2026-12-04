@@ -21,7 +21,7 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "com.osfans.trime"
+        applicationId = "com.enchograph.yunjing"
         minSdk = 26
         targetSdk = 37
         versionCode = 20270101
