@@ -39,10 +39,36 @@ data class TextKeyboard(
     val keyPressOffsetY: Float = 0f,
     val importPreset: String = "",
     val keys: List<TextKey> = emptyList(),
+    val faces: List<Face> = emptyList(),
+    val faceSwitch: FaceSwitch = FaceSwitch(),
 ) {
     enum class LabelTransform {
         NONE,
         UPPERCASE,
+    }
+
+    /**
+     * A keyboard face is an alternative key layout for the same physical
+     * keyboard. Faces share the keyboard's geometry; only [keys] changes.
+     */
+    @Serializable
+    data class Face(
+        val name: String = "",
+        val keys: List<TextKey> = emptyList(),
+    )
+
+    /**
+     * How the active face follows the composition. [mode] is a string so
+     * themes can opt into future rules without a model change; [INPUT_LENGTH]
+     * selects `composition.length % faceCount`.
+     */
+    @Serializable
+    data class FaceSwitch(
+        val mode: String = INPUT_LENGTH,
+    ) {
+        companion object {
+            const val INPUT_LENGTH = "input_length"
+        }
     }
 
     @Serializable

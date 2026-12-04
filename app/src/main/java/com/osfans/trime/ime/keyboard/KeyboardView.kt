@@ -54,6 +54,9 @@ class KeyboardView(
         }
     }
 
+    /** Rebuilds the child views after the keyboard switched to another face. */
+    fun rebuildKeyViews() = buildKeyViews()
+
     private fun createKeyView(index: Int, key: Key): KeyView = KeyView(context, theme, key, keyboard, this, keyboardActionListener).apply {
         id = index
 

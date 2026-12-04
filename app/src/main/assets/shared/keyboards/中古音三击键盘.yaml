@@ -1,0 +1,240 @@
+preset_keyboards:
+  yunjing_mc:
+    name: 韵镜·中古
+    author: 韵镜
+    ascii_mode: 0
+    width: 33.33
+    height: 52
+    keyboard_height: 260
+    columns: 3
+    lock: true
+    face_switch:
+      mode: input_length
+    faces:
+    - name: 段1
+      keys:
+      - label: 幫
+        label_symbol: '0'
+        hint: ↑滂 ←並 →明
+        click: '0'
+        swipe_up: '1'
+        swipe_left: '2'
+        swipe_right: '3'
+      - label: 端
+        label_symbol: '5'
+        hint: ↑透 ←定 →泥
+        click: '5'
+        swipe_up: '6'
+        swipe_left: '7'
+        swipe_right: '8'
+      - label: 知
+        label_symbol: A
+        hint: ↑徹 ←澄 →娘
+        click: A
+        swipe_up: B
+        swipe_left: C
+        swipe_right: D
+      - label: 精
+        label_symbol: F
+        hint: ↑清 ←從 →心 ↓邪
+        click: F
+        swipe_up: G
+        swipe_left: H
+        swipe_right: I
+        swipe_down: J
+      - label: 莊
+        label_symbol: K
+        hint: ↑初 ←崇 →生 ↓俟
+        click: K
+        swipe_up: L
+        swipe_left: M
+        swipe_right: N
+        swipe_down: O
+      - label: 章
+        label_symbol: P
+        hint: ↑昌 ←船 →書 ↓常
+        click: P
+        swipe_up: Q
+        swipe_left: R
+        swipe_right: S
+        swipe_down: T
+      - label: 見
+        label_symbol: U
+        hint: ↑溪 ←群 →疑
+        click: U
+        swipe_up: V
+        swipe_left: W
+        swipe_right: X
+      - label: 影
+        label_symbol: Z
+        hint: ↑曉 ←匣 →云 ↓以
+        click: Z
+        swipe_up: a
+        swipe_left: b
+        swipe_right: c
+        swipe_down: d
+      - label: 來
+        label_symbol: e
+        hint: ↑日
+        click: e
+        swipe_up: f
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+    - name: 段2
+      keys:
+      - label: i
+        label_symbol: '0'
+        hint: ↑a ←æ
+        click: '0'
+        swipe_up: '1'
+        swipe_left: '2'
+      - label: ə
+        label_symbol: '5'
+        hint: ↑ɐ
+        click: '5'
+        swipe_up: '6'
+      - label: u
+        label_symbol: A
+        hint: ↑ɔ ←ɑ →ɒ
+        click: A
+        swipe_up: B
+        swipe_left: C
+        swipe_right: D
+      - label: ie
+        label_symbol: F
+        hint: ↑iwe ←iə
+        click: F
+        swipe_up: G
+        swipe_left: H
+      - label: ĭe
+        label_symbol: K
+        hint: ↑ĭĕ ←ĭɛ →ĭa ↓ĭæ
+        click: K
+        swipe_up: L
+        swipe_left: M
+        swipe_right: N
+        swipe_down: O
+      - label: ĭə
+        label_symbol: P
+        hint: ↑ĭɐ
+        click: P
+        swipe_up: Q
+      - label: ĭu
+        label_symbol: U
+        hint: ↑ĭo ←ĭɑ →ĭɒ
+        click: U
+        swipe_up: V
+        swipe_left: W
+        swipe_right: X
+      - label: uə
+        label_symbol: Z
+        hint: ↑uo ←uɑ →uɒ
+        click: Z
+        swipe_up: a
+        swipe_left: b
+        swipe_right: c
+      - label: wi
+        label_symbol: e
+        hint: ↑wɐ ←wa →wæ
+        click: e
+        swipe_up: f
+        swipe_left: g
+        swipe_right: h
+      - label: ĭwe
+        label_symbol: j
+        hint: ↑ĭwĕ ←ĭwɛ →ĭwa
+        click: j
+        swipe_up: k
+        swipe_left: l
+        swipe_right: m
+      - label: ĭwu
+        label_symbol: o
+        hint: ↑ĭwə ←ĭwo →ĭwɐ
+        click: o
+        swipe_up: p
+        swipe_left: q
+        swipe_right: r
+      - label: ĭuĕ
+        label_symbol: t
+        hint: ↑ĭuə ←ĭuɑ
+        click: t
+        swipe_up: u
+        swipe_left: v
+    - name: 段3
+      keys:
+      - label: 开尾
+        label_symbol: '1'
+        hint: ↑平 ←上 →去
+        click:
+          label: 开尾
+        swipe_up: '1'
+        swipe_left: '2'
+        swipe_right: '3'
+      - label: -i
+        label_symbol: '6'
+        hint: ↑i平 ←i上 →i去
+        click:
+          label: -i
+        swipe_up: '6'
+        swipe_left: '7'
+        swipe_right: '8'
+      - label: -u
+        label_symbol: B
+        hint: ↑u平 ←u上 →u去
+        click:
+          label: -u
+        swipe_up: B
+        swipe_left: C
+        swipe_right: D
+      - label: 唇 -m/-p
+        label_symbol: G
+        hint: ↑m平 ←m上 →m去 ↓p入
+        click:
+          label: 唇 -m/-p
+        swipe_up: G
+        swipe_left: H
+        swipe_right: I
+        swipe_down: J
+      - label: 舌尖 -n/-t
+        label_symbol: L
+        hint: ↑n平 ←n上 →n去 ↓t入
+        click:
+          label: 舌尖 -n/-t
+        swipe_up: L
+        swipe_left: M
+        swipe_right: N
+        swipe_down: O
+      - label: 舌根 -ŋ/-k
+        label_symbol: Q
+        hint: ↑ŋ平 ←ŋ上 →ŋ去 ↓k入
+        click:
+          label: 舌根 -ŋ/-k
+        swipe_up: Q
+        swipe_left: R
+        swipe_right: S
+        swipe_down: T
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·

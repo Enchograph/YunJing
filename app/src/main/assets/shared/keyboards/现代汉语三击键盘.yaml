@@ -1,0 +1,202 @@
+preset_keyboards:
+  yunjing_modern:
+    name: 韵镜·现代
+    author: 韵镜
+    ascii_mode: 0
+    width: 33.33
+    height: 52
+    keyboard_height: 260
+    columns: 3
+    lock: true
+    face_switch:
+      mode: input_length
+    faces:
+    - name: 段1
+      keys:
+      - label: b
+        label_symbol: '0'
+        hint: ↑p ←f →m
+        click: '0'
+        swipe_up: '1'
+        swipe_left: '2'
+        swipe_right: '3'
+      - label: d
+        label_symbol: '5'
+        hint: ↑t →n
+        click: '5'
+        swipe_up: '6'
+        swipe_right: '8'
+      - label: ·
+        click:
+          label: ·
+      - label: j
+        label_symbol: F
+        hint: ↑c ←z →x
+        click: F
+        swipe_up: G
+        swipe_left: H
+        swipe_right: I
+      - label: s
+        label_symbol: N
+        click:
+          label: s
+        swipe_right: N
+      - label: zh
+        label_symbol: P
+        hint: ↑ch →sh
+        click: P
+        swipe_up: Q
+        swipe_right: S
+      - label: g
+        label_symbol: U
+        hint: ↑k ←q
+        click: U
+        swipe_up: V
+        swipe_left: W
+      - label: ∅
+        label_symbol: Z
+        hint: ↑h
+        click: Z
+        swipe_up: a
+      - label: l
+        label_symbol: e
+        hint: ↑r
+        click: e
+        swipe_up: f
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+    - name: 段2
+      keys:
+      - label: ∅+ɿ
+        label_symbol: '0'
+        click: '0'
+      - label: ∅+o
+        label_symbol: '5'
+        click: '5'
+      - label: ∅+u
+        label_symbol: A
+        hint: ←∅+a
+        click: A
+        swipe_left: C
+      - label: i+ɛ
+        label_symbol: F
+        click: F
+      - label: ∅+ʅ
+        label_symbol: K
+        hint: ↑∅+ə ←∅+i
+        click: K
+        swipe_up: L
+        swipe_left: M
+      - label: i+o
+        label_symbol: P
+        click: P
+      - label: ∅+ʊ
+        label_symbol: U
+        hint: ↑∅+y
+        click: U
+        swipe_up: V
+      - label: ∅+ɤ
+        label_symbol: b
+        hint: →∅+e
+        click:
+          label: ∅+ɤ
+        swipe_left: b
+        swipe_right: c
+      - label: u+a
+        label_symbol: h
+        click:
+          label: u+a
+        swipe_right: h
+      - label: u+e
+        label_symbol: j
+        hint: ←u+o →i+a
+        click: j
+        swipe_left: l
+        swipe_right: m
+      - label: y+ʊ
+        label_symbol: q
+        hint: →y+ɛ
+        click:
+          label: y+ʊ
+        swipe_left: q
+        swipe_right: r
+      - label: u+ə
+        label_symbol: u
+        click:
+          label: u+ə
+        swipe_up: u
+    - name: 段3
+      keys:
+      - label: 开尾
+        label_symbol: '0'
+        hint: ↑阴平 ←上声 →去声 ↓阳平
+        click: '0'
+        swipe_up: '1'
+        swipe_left: '2'
+        swipe_right: '3'
+        swipe_down: '4'
+      - label: -i
+        label_symbol: '5'
+        hint: ↑i阴平 ←i上声 →i去声 ↓i阳平
+        click: '5'
+        swipe_up: '6'
+        swipe_left: '7'
+        swipe_right: '8'
+        swipe_down: '9'
+      - label: -u
+        label_symbol: A
+        hint: ↑u阴平 ←u上声 →u去声 ↓u阳平
+        click: A
+        swipe_up: B
+        swipe_left: C
+        swipe_right: D
+        swipe_down: E
+      - label: ·
+        click:
+          label: ·
+      - label: -n
+        label_symbol: K
+        hint: ↑n阴平 ←n上声 →n去声 ↓n阳平
+        click: K
+        swipe_up: L
+        swipe_left: M
+        swipe_right: N
+        swipe_down: O
+      - label: -ŋ
+        label_symbol: P
+        hint: ↑ŋ阴平 ←ŋ上声 →ŋ去声 ↓ŋ阳平
+        click: P
+        swipe_up: Q
+        swipe_left: R
+        swipe_right: S
+        swipe_down: T
+      - label: -r
+        label_symbol: U
+        hint: ↑r阴平 ←r上声 →r去声 ↓r阳平
+        click: U
+        swipe_up: V
+        swipe_left: W
+        swipe_right: X
+        swipe_down: Y
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·
+      - label: ·
+        click:
+          label: ·

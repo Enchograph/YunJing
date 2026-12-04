@@ -973,6 +973,10 @@ preset_keys:
   RepeatCommit: { label: 重复,  command: commit, option: "%1$s" } #重复输入刚上屏的内容
 
 preset_keyboards:
+  yunjing_mc:
+    __include: keyboards/中古音三击键盘.yaml:/preset_keyboards/yunjing_mc
+  yunjing_modern:
+    __include: keyboards/现代汉语三击键盘.yaml:/preset_keyboards/yunjing_modern
   default:
     name: 預設40鍵
     author: "osfans <waxaca@163.com>"
