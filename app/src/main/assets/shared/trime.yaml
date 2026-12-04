@@ -11,6 +11,7 @@ author: osfans #作者資訊
 
 style:
   auto_caps: false #自動句首大寫:true|false
+  keyboard_switch_list: [yunjing_modern, yunjing_mc, double_pinyin, english, japanese]
   candidate_font: serif #候選字型
   candidate_padding: 10 #候選項內邊距
   candidate_spacing: 0.0 #候选分割线
@@ -1099,8 +1100,7 @@ preset_keys:
   CommitComment: {label: 編碼, send: Control+Shift+Return}
   DeleteCandidate: {label: 刪詞, send: Control+Delete}
   # rime狀態
-  Mode_switch: {toggle: ascii_mode, send: SWITCH_CHARSET, states: [ 中文, 西文 ]}
-  Yunjing_mode: {label: "ic@web", send: FUNCTION, command: yunjing_mode}
+  Mode_switch: {label: "ic@web", send: Eisu_toggle, select: .next}
   Yunjing_symbols: {label: "ic@symbol", send: FUNCTION, command: liquid_keyboard, option: "中文"}
   Yunjing_numbers: {label: "123", send: FUNCTION, command: liquid_keyboard, option: "numbers"}
   Yunjing_emoji: {label: "ic@emoticon", send: FUNCTION, command: liquid_keyboard, option: "emoji"}
@@ -1313,6 +1313,23 @@ preset_keyboards:
     - {click: '.', long_click: '>'}
     - {click: '/', long_click: '?'}
     - {click: Return, composing: Return1, long_click: CommitComment, width: 15}
+  double_pinyin:
+    __include: /preset_keyboards/qwerty0
+    name: 自然码双拼
+    author: 韵镜
+    lock: true
+  english:
+    __include: /preset_keyboards/qwerty0
+    name: English
+    author: 韵镜
+    ascii_mode: 1
+    reset_ascii_mode: true
+    lock: true
+  japanese:
+    __include: /preset_keyboards/qwerty0
+    name: 日本語
+    author: 韵镜
+    lock: true
   qwerty_:
     name: 預設30鍵
     author: "osfans <waxaca@163.com>"

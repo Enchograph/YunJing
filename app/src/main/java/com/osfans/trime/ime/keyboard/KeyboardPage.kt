@@ -298,6 +298,7 @@ class KeyboardPage(di: DI) :
     private fun smartMatchKeyboard(): String {
         // 主题的布局中包含方案id，直接采用
         val currentSchema = rime.run { statusCached }.schemaId
+        Timber.d("smartMatchKeyboard: schema=$currentSchema, presets=${presetKeyboardIds.size}, contains=${presetKeyboardIds.contains(currentSchema)}")
         if (presetKeyboardIds.contains(currentSchema)) {
             return currentSchema
         }
@@ -318,10 +319,16 @@ class KeyboardPage(di: DI) :
         return if (presetKeyboardIds.contains(layout)) layout else "default"
     }
 
+    /** The keyboard ids the theme exposes to the native Eisu/.next switch. */
+    private val switchableKeyboardIds: List<String>
+        get() = theme.style.keyboardSwitchList.filter { it in presetKeyboardIds }
+
     /** Keyboards that can be navigated to; landscape variants are not entries of their own. */
     private val baseKeyboardIds: List<String> by lazy {
-        val variants = theme.presetKeyboards.values.mapNotNull { it.landscapeKeyboard }.toSet()
-        presetKeyboardIds.filterNot { it in variants }.ifEmpty { presetKeyboardIds }
+        switchableKeyboardIds.ifEmpty {
+            val variants = theme.presetKeyboards.values.mapNotNull { it.landscapeKeyboard }.toSet()
+            presetKeyboardIds.filterNot { it in variants }.ifEmpty { presetKeyboardIds }
+        }
     }
 
     /** Resolves aliases such as `.next` to a keyboard's logical ID. */
@@ -331,9 +338,9 @@ class KeyboardPage(di: DI) :
             when (id) {
                 ".default" -> smartMatchKeyboard()
 
-                ".prior" -> baseKeyboardIds.getOrNull(currentIdx - 1) ?: currentKeyboardBaseId
+                ".prior" -> baseKeyboardIds.getOrNull(currentIdx - 1) ?: baseKeyboardIds.lastOrNull() ?: currentKeyboardBaseId
 
-                ".next" -> baseKeyboardIds.getOrNull(currentIdx + 1) ?: currentKeyboardBaseId
+                ".next" -> baseKeyboardIds.getOrNull(currentIdx + 1) ?: baseKeyboardIds.firstOrNull() ?: currentKeyboardBaseId
 
                 ".last" -> lastKeyboardId
 
@@ -392,9 +399,19 @@ class KeyboardPage(di: DI) :
         cachedKeyboards[currentKeyboardId] = current
     }
 
-    fun switchKeyboard(to: String) {
+    fun switchKeyboard(
+        to: String,
+        switchSchema: Boolean = false,
+    ) {
         val baseId = resolveBaseKeyboard(to)
         val target = resolveKeyboardId(baseId)
+        // Theme-listed keyboards are schema modes: change the schema first and let
+        // the normal schema->keyboard mapping attach the matching keyboard.
+        if (switchSchema && baseId in switchableKeyboardIds && rime.run { statusCached.schemaId } != baseId) {
+            rime.runIfReady { selectSchema(baseId) }
+            Timber.d("Switching schema for keyboard: $baseId")
+            return
+        }
         ContextCompat.getMainExecutor(service).execute {
             if (target == currentKeyboardId && baseId == currentKeyboardBaseId) return@execute
             detachCurrentView()
@@ -549,6 +566,7 @@ class KeyboardPage(di: DI) :
     }
 
     override fun onRimeSchemaUpdated(schema: SchemaItem) {
+        Timber.d("onRimeSchemaUpdated: ${schema.id}")
         switchKeyboard(".default")
     }
 

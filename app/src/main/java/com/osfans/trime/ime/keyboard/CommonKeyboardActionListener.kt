@@ -137,7 +137,7 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                 if (shouldHandle) {
                     when (action.code) {
                         KeyEvent.KEYCODE_SWITCH_CHARSET -> handleSwitchCharset(action)
-                        KeyEvent.KEYCODE_EISU -> keyboardPage.switchKeyboard(action.select)
+                        KeyEvent.KEYCODE_EISU -> keyboardPage.switchKeyboard(action.select, switchSchema = true)
                         KeyEvent.KEYCODE_LANGUAGE_SWITCH -> handleLanguageSwitch(action)
                         KeyEvent.KEYCODE_FUNCTION -> handleFunctionCommand(action)
                         KeyEvent.KEYCODE_SETTINGS -> handleSettings(action)
@@ -192,7 +192,6 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                     "apply" -> handleApplyCommand(arg)
                     "share_text" -> service.shareText()
                     "select_candidate" -> handleSelectCandidate(arg)
-                    "yunjing_mode" -> handleYunjingMode()
                     "switch_hide_key_symbol" -> switchHideKeySymbol()
                     "switch_hide_key_hint" -> switchHideKeyHint()
                     else -> handleIntentAction(action.command, arg)
@@ -304,24 +303,6 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                 rime.launchOnReady { api ->
                     service.lifecycleScope.launch {
                         api.selectCandidate(index, false)
-                    }
-                }
-            }
-
-            /** 韵镜两模式共用键位，切换方案即可；键面由 schema→keyboard 映射跟随。 */
-            private fun handleYunjingMode() {
-                rime.launchOnReady { api ->
-                    service.lifecycleScope.launch {
-                        val enabled = api.enabledSchemata().map { it.id }
-                        val target = when (api.statusCached.schemaId) {
-                            "yunjing_modern" -> "yunjing_mc"
-
-                            "yunjing_mc" -> "yunjing_modern"
-
-                            else -> listOf("yunjing_modern", "yunjing_mc").firstOrNull { it in enabled }
-                                ?: return@launch
-                        }
-                        if (target in enabled) api.selectSchema(target)
                     }
                 }
             }

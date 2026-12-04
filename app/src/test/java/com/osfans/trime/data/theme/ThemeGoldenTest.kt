@@ -112,24 +112,29 @@ class ThemeGoldenTest :
                     style.candidateTextSize shouldBe 19f
                     style.keyHeight shouldBe 55
                     style.horizontalGap shouldBe 5
+                    style.keyboardSwitchList shouldBe
+                        listOf("yunjing_modern", "yunjing_mc", "double_pinyin", "english", "japanese")
                 }
 
                 Then("color schemes and preset keys are decoded") {
                     theme.presetColorSchemes.size shouldBe 38
-                    theme.presetKeys.size shouldBe 111
+                    theme.presetKeys.size shouldBe 110
                     val brightnessDown = theme.presetKeys.getValue("BRIGHTNESS_DOWN")
                     brightnessDown.label shouldBe "亮度-"
                     brightnessDown.send shouldBe "BRIGHTNESS_DOWN"
                 }
 
-                Then("all 20 plain keyboards are decoded with their keys") {
-                    theme.presetKeyboards.size shouldBe 20
+                Then("all 23 plain keyboards are decoded with their keys") {
+                    theme.presetKeyboards.size shouldBe 23
                     theme.presetKeyboards shouldContainKey "default"
                     theme.presetKeyboards shouldContainKey "qwerty0"
                     theme.presetKeyboards shouldContainKey "cangjie5"
                     theme.presetKeyboards shouldContainKey "array30"
                     theme.presetKeyboards shouldContainKey "yunjing_modern"
                     theme.presetKeyboards shouldContainKey "yunjing_mc"
+                    theme.presetKeyboards shouldContainKey "double_pinyin"
+                    theme.presetKeyboards shouldContainKey "english"
+                    theme.presetKeyboards shouldContainKey "japanese"
 
                     val default = theme.presetKeyboards.getValue("default")
                     default.name shouldBe "預設40鍵"

@@ -1,0 +1,35 @@
+# Rime schema：英文 26 键
+# 只负责把 ASCII 键原样交给应用，不产生候选。
+schema:
+  schema_id: english
+  name: English
+  version: "1.0"
+  author:
+    - 韵镜
+  description: |
+    英文 26 键直输，无候选。
+  dependencies: []
+
+switches:
+  - name: ascii_mode
+    reset: 1
+    states: [ 中文, English ]
+
+engine:
+  processors:
+    - ascii_composer
+  segmentors:
+    - ascii_segmentor
+    - fallback_segmentor
+  translators: []
+  filters: []
+
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Shift_L: inline_ascii
+    Shift_R: commit_text
+    Control_L: noop
+    Control_R: noop
+    Caps_Lock: clear
+    Eisu_toggle: clear

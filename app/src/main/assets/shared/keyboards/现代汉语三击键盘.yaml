@@ -320,8 +320,8 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-      - label: ic@symbol
-        click: Yunjing_symbols
+      - label: ic@web
+        click: Keyboard_switch
         width: 17.7
         height: 59
         key_text_size: 20
@@ -331,7 +331,9 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        long_click: Yunjing_numbers
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
       - label: '123'
         click: Keyboard_number
         width: 18.4
@@ -351,8 +353,8 @@ preset_keyboards:
         width: 27.7
         height: 59
         key_text_size: 13
-      - label: ic@web
-        click: Yunjing_mode
+      - label: ic@symbol
+        click: Yunjing_symbols
         width: 18.4
         height: 59
         key_text_size: 20
@@ -362,9 +364,7 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        composing: 。
-        composing_key_back_color: side_key_back_color
-        composing_key_text_color: side_key_text_color
+        long_click: Yunjing_numbers
       - label: ic@keyboard_return
         click: Return
         width: 17.7
@@ -387,8 +387,8 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          center: i
-          center_short: i
+          center: ɿ
+          center_short: ɿ
           center_sub: zi/ci/si
         click: '0'
       - label: ∅央
@@ -426,8 +426,8 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          center: ie
-          center_short: ie
+          center: iɛ
+          center_short: iɛ
           center_sub: ê
         click: F
       - label: ĭ前
@@ -438,11 +438,11 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          center: i
-          center_short: i
+          center: ʅ
+          center_short: ʅ
           center_sub: zhi/chi/shi/ri
-          up: e
-          up_short: e
+          up: ə
+          up_short: ə
           up_sub: en/eng
           left: i
           left_short: i
@@ -457,8 +457,8 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          center: o
-          center_short: o
+          center: io
+          center_short: io
           center_sub: iu
         click: P
       - *id004
@@ -471,11 +471,11 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          center: o
-          center_short: o
+          center: ʊ
+          center_short: ʊ
           center_sub: ong
-          up: ü
-          up_short: ü
+          up: y
+          up_short: y
         click: U
         swipe_up: V
       - label: u
@@ -486,8 +486,8 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          left: e
-          left_short: e
+          left: ɤ
+          left_short: ɤ
           right: e
           right_short: e
           right_sub: ei
@@ -518,8 +518,8 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          center: e
-          center_short: e
+          center: ue
+          center_short: ue
           center_sub: ui
           left: uo
           left_short: uo
@@ -536,11 +536,11 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          left: o
-          left_short: o
+          left: yʊ
+          left_short: yʊ
           left_sub: iong
-          right: üe
-          right_short: üe
+          right: yɛ
+          right_short: yɛ
         click:
           label: ĭw后
         swipe_left: q
@@ -553,15 +553,15 @@ preset_keyboards:
         edge_center: true
         symbol_text_size: 10
         flick_labels:
-          up: e
-          up_short: e
+          up: uə
+          up_short: uə
           up_sub: un
         click:
           label: ĭu
         swipe_up: u
       - *id008
-      - label: ic@symbol
-        click: Yunjing_symbols
+      - label: ic@web
+        click: Keyboard_switch
         width: 17.7
         height: 59
         key_text_size: 20
@@ -571,7 +571,9 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        long_click: Yunjing_numbers
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
       - label: '123'
         click: Keyboard_number
         width: 18.4
@@ -591,8 +593,8 @@ preset_keyboards:
         width: 27.7
         height: 59
         key_text_size: 13
-      - label: ic@web
-        click: Yunjing_mode
+      - label: ic@symbol
+        click: Yunjing_symbols
         width: 18.4
         height: 59
         key_text_size: 20
@@ -602,9 +604,7 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        composing: 。
-        composing_key_back_color: side_key_back_color
-        composing_key_text_color: side_key_text_color
+        long_click: Yunjing_numbers
       - label: ic@keyboard_return
         click: Return
         width: 17.7
@@ -866,8 +866,8 @@ preset_keyboards:
         hilited_key_text_color: empty_key_text_color
         hilited_key_symbol_color: empty_key_text_color
       - *id008
-      - label: ic@symbol
-        click: Yunjing_symbols
+      - label: ic@web
+        click: Keyboard_switch
         width: 17.7
         height: 59
         key_text_size: 20
@@ -877,7 +877,9 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        long_click: Yunjing_numbers
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
       - label: '123'
         click: Keyboard_number
         width: 18.4
@@ -897,8 +899,8 @@ preset_keyboards:
         width: 27.7
         height: 59
         key_text_size: 13
-      - label: ic@web
-        click: Yunjing_mode
+      - label: ic@symbol
+        click: Yunjing_symbols
         width: 18.4
         height: 59
         key_text_size: 20
@@ -908,9 +910,7 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        composing: 。
-        composing_key_back_color: side_key_back_color
-        composing_key_text_color: side_key_text_color
+        long_click: Yunjing_numbers
       - label: ic@keyboard_return
         click: Return
         width: 17.7

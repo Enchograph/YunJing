@@ -1,0 +1,11 @@
+# Rime dictionary：日文（韵镜精简版）
+# 词库来源：gkovacs/rime-japanese 的 japanese.mozc / japanese.kana
+# 上游未声明许可证，仅作本地试用；发布前需替换或确认授权。
+---
+name: japanese
+version: 'v0.2-yunjing'
+
+import_tables:
+  - japanese.mozc
+  - japanese.kana
+...

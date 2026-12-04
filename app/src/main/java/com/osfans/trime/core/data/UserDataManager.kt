@@ -44,6 +44,17 @@ object UserDataManager {
         schema_list:
           - schema: yunjing_modern
           - schema: yunjing_mc
+          - schema: double_pinyin
+          - schema: english
+          - schema: japanese
+          - schema: pinyin_simp
+    """
+
+    private const val LEGACY_SCHEMA_LIST_CUSTOM_PATCH = """
+      patch:
+        schema_list:
+          - schema: yunjing_modern
+          - schema: yunjing_mc
           - schema: pinyin_simp
     """
 
@@ -135,6 +146,11 @@ object UserDataManager {
     fun ensureDefaultCustomConfig() {
         val custom = File(userDataDir, DEFAULT_CUSTOM_FILE_NAME)
         if (!custom.exists() && custom.createNewFile()) {
+            custom.writeText(SCHEMA_LIST_CUSTOM_PATCH.trimIndent())
+            return
+        }
+        // Upgrade the built-in list without clobbering a user-edited one.
+        if (custom.readText().trim() == LEGACY_SCHEMA_LIST_CUSTOM_PATCH.trimIndent()) {
             custom.writeText(SCHEMA_LIST_CUSTOM_PATCH.trimIndent())
         }
     }

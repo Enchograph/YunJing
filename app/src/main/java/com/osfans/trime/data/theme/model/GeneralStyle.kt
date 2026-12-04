@@ -28,6 +28,8 @@ data class GeneralStyle(
     val commentVerticalBias: Float = 0f,
     val hanbFont: MaybeStringList = MaybeStringList.Empty,
     val horizontalGap: Int = 0,
+    /** Keyboard ids cycled by the native Eisu/.next key; empty means every preset keyboard. */
+    val keyboardSwitchList: List<String> = emptyList(),
     val keyboardPadding: Int = 0,
     val keyboardPaddingLeft: Int = 0,
     val keyboardPaddingRight: Int = 0,
@@ -137,6 +139,7 @@ data class GeneralStyle(
                 "keyboard_padding_land_bottom",
                 "keyboard_padding_left",
                 "keyboard_padding_right",
+                "keyboard_switch_list",
                 "label_font",
                 "label_text_size",
                 "latin_font",

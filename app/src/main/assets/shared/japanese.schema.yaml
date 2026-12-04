@@ -1,0 +1,73 @@
+# Rime schema：日文罗马字（韵镜接入版）
+# 派生自 gkovacs/rime-japanese 的 japanese.schema.yaml，去掉 terra_pinyin /
+# stroke 反查与多路查字，只保留主翻译器。
+schema:
+  schema_id: japanese
+  name: 日本語
+  version: 'v0.2-yunjing'
+  author:
+    - ensigma96
+    - 韵镜
+  description: |
+    罗马字输入日文，词库来自 Mozc 与 Kana。
+  dependencies: []
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ かな, 英数 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: 'zyxwvutsrqponmlkjihgfedcba-_'
+  delimiter: " '"
+  algebra:
+    - 'derive/_/x/'
+    - 'derive/-/q/'
+    - 'derive/i_e/ye/'
+
+translator:
+  dictionary: japanese
+  spelling_hints: 5
+  enable_completion: true
+  comment_format:
+    - 'xlit|q|ー|'
+  preedit_format:
+    - 'xlit|q|ー|'
+
+punctuator:
+  import_preset: symbols
+  half_shape:
+    ',': '、'
+    '.': '。'
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default

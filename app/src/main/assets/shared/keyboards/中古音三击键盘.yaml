@@ -378,8 +378,8 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-      - label: ic@symbol
-        click: Yunjing_symbols
+      - label: ic@web
+        click: Keyboard_switch
         width: 17.7
         height: 59
         key_text_size: 20
@@ -389,7 +389,9 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        long_click: Yunjing_numbers
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
       - label: '123'
         click: Keyboard_number
         width: 18.4
@@ -409,8 +411,8 @@ preset_keyboards:
         width: 27.7
         height: 59
         key_text_size: 13
-      - label: ic@web
-        click: Yunjing_mode
+      - label: ic@symbol
+        click: Yunjing_symbols
         width: 18.4
         height: 59
         key_text_size: 20
@@ -420,9 +422,7 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        composing: 。
-        composing_key_back_color: side_key_back_color
-        composing_key_text_color: side_key_text_color
+        long_click: Yunjing_numbers
       - label: ic@keyboard_return
         click: Return
         width: 17.7
@@ -666,8 +666,8 @@ preset_keyboards:
         swipe_up: u
         swipe_left: v
       - *id008
-      - label: ic@symbol
-        click: Yunjing_symbols
+      - label: ic@web
+        click: Keyboard_switch
         width: 17.7
         height: 59
         key_text_size: 20
@@ -677,7 +677,9 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        long_click: Yunjing_numbers
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
       - label: '123'
         click: Keyboard_number
         width: 18.4
@@ -697,8 +699,8 @@ preset_keyboards:
         width: 27.7
         height: 59
         key_text_size: 13
-      - label: ic@web
-        click: Yunjing_mode
+      - label: ic@symbol
+        click: Yunjing_symbols
         width: 18.4
         height: 59
         key_text_size: 20
@@ -708,9 +710,7 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        composing: 。
-        composing_key_back_color: side_key_back_color
-        composing_key_text_color: side_key_text_color
+        long_click: Yunjing_numbers
       - label: ic@keyboard_return
         click: Return
         width: 17.7
@@ -927,8 +927,8 @@ preset_keyboards:
         hilited_key_text_color: empty_key_text_color
         hilited_key_symbol_color: empty_key_text_color
       - *id008
-      - label: ic@symbol
-        click: Yunjing_symbols
+      - label: ic@web
+        click: Keyboard_switch
         width: 17.7
         height: 59
         key_text_size: 20
@@ -938,7 +938,9 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        long_click: Yunjing_numbers
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
       - label: '123'
         click: Keyboard_number
         width: 18.4
@@ -958,8 +960,8 @@ preset_keyboards:
         width: 27.7
         height: 59
         key_text_size: 13
-      - label: ic@web
-        click: Yunjing_mode
+      - label: ic@symbol
+        click: Yunjing_symbols
         width: 18.4
         height: 59
         key_text_size: 20
@@ -969,9 +971,7 @@ preset_keyboards:
         hilited_key_back_color: key_pressed_back_color
         hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        composing: 。
-        composing_key_back_color: side_key_back_color
-        composing_key_text_color: side_key_text_color
+        long_click: Yunjing_numbers
       - label: ic@keyboard_return
         click: Return
         width: 17.7
