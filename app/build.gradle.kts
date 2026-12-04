@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import java.nio.file.Files
+
 plugins {
     id("com.osfans.trime.app-convention")
     id("com.osfans.trime.native-app-convention")
@@ -169,6 +171,49 @@ dependencies {
     testImplementation(libs.kotest.runner.junit5)
     testImplementation(libs.kotest.assertions.core)
     androidTestImplementation(libs.junit)
+}
+
+/**
+ * The shared Rime assets are symlinks to app/data/rime in the upstream tree.
+ * Windows checkouts without symlink support materialize them as files that
+ * contain the link target, so resolve those placeholders in place before the
+ * asset checksums and packaging run. Real symlinks (Linux/macOS) are left
+ * untouched.
+ */
+val materializeSharedSymlinks =
+    tasks.register("materializeSharedSymlinks") {
+        group = "build"
+        description = "Resolves the shared Rime symlink placeholders for the current platform"
+        val sharedDir = layout.projectDirectory.dir("src/main/assets/shared").asFile
+        doLast {
+            val links =
+                listOf(
+                    "default.yaml",
+                    "key_bindings.yaml",
+                    "punctuation.yaml",
+                    "symbols.yaml",
+                    "pinyin_simp.schema.yaml",
+                    "pinyin_simp.custom.yaml",
+                    "pinyin_simp.dict.yaml",
+                )
+            for (name in links) {
+                val file = sharedDir.resolve(name)
+                if (!file.isFile || Files.isSymbolicLink(file.toPath())) continue
+                val target = file.readText().trim()
+                if (!target.startsWith("..") || target.contains('\n')) continue
+                val resolved = file.parentFile.resolve(target).canonicalFile
+                if (resolved.isFile) {
+                    file.writeBytes(resolved.readBytes())
+                }
+            }
+        }
+    }
+
+tasks.matching { it.name == "generateDataChecksums" }.configureEach {
+    dependsOn(materializeSharedSymlinks)
+}
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(materializeSharedSymlinks)
 }
 
 configurations {

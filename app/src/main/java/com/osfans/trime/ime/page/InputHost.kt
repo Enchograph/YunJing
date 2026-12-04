@@ -119,28 +119,12 @@ class InputHost(override val di: DI) : DIAware {
 
     private fun barVisibleFor(page: InputPage): Boolean = barEnabled && page.showsBar
 
-    private var contentPaddingStart = 0
-    private var contentPaddingEnd = 0
-
     /** Insets the page content; the bar keeps the full width. */
     fun setContentPadding(
         start: Int,
         end: Int,
     ) {
-        contentPaddingStart = start
-        contentPaddingEnd = end
-        applyContentPadding()
-    }
-
-    /** A full-bleed page ignores the keyboard's side padding. */
-    private fun applyContentPadding() {
-        val fullBleed = currentPage?.fullBleed == true
-        contentSlot.setPadding(
-            if (fullBleed) 0 else contentPaddingStart,
-            0,
-            if (fullBleed) 0 else contentPaddingEnd,
-            0,
-        )
+        contentSlot.setPadding(start, 0, end, 0)
     }
 
     /** Hides the page content but keeps the bar, as the collapsed floating card does. */
@@ -219,7 +203,6 @@ class InputHost(override val di: DI) : DIAware {
 
         currentPage = page
         currentView = newView
-        applyContentPadding()
         if (!page.observesWhileHidden) {
             broadcaster.addReceiver(page)
         }

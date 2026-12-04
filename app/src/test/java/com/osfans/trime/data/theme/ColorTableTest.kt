@@ -11,6 +11,7 @@ import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 
 /**
@@ -179,9 +180,9 @@ class ColorTableTest :
                 val theme = ThemeTestSupport.decodeBuiltinTheme("trime.yaml")
                 val colors = theme.presetColorSchemes.getValue("aqua")
                 val table = ColorTable.resolve(colors, theme.fallbackColors, parseHex)
-                Then("the key is reported unresolved and resolves to None") {
-                    table.unresolvedKeys shouldContain ColorKey.CANDIDATE_BORDER_COLOR
-                    table[ColorKey.CANDIDATE_BORDER_COLOR] shouldBe ColorTable.Value.None
+                Then("the key falls back to border_color instead of staying unresolved") {
+                    table.unresolvedKeys shouldNotContain ColorKey.CANDIDATE_BORDER_COLOR
+                    table[ColorKey.CANDIDATE_BORDER_COLOR] shouldNotBe ColorTable.Value.None
                 }
             }
         }

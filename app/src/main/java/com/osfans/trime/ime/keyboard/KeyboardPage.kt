@@ -452,6 +452,7 @@ class KeyboardPage(di: DI) :
     /** Repaints the keyboard after a color-scheme switch; keys re-resolve their colors. */
     override fun refreshColors() {
         currentKeyboardView?.invalidateAllKeys()
+        currentKeyboardView?.invalidate()
     }
 
     override fun onEnterKeyLabelUpdate(label: String) {
@@ -518,7 +519,9 @@ class KeyboardPage(di: DI) :
         if (!keyboard.hasFaces || keyboard.faceSwitchMode != TextKeyboard.FaceSwitch.INPUT_LENGTH) {
             return
         }
-        val face = data.cursorPos % keyboard.faceCount
+        val (rawCaret, rawLength) = rime.run { rawCaretCached to rawInputCached.length }
+        val caret = if (rawCaret in 0..rawLength) rawCaret else rawLength
+        val face = caret % keyboard.faceCount
         if (keyboard.selectFace(face)) {
             currentKeyboardView?.let {
                 it.rebuildKeyViews()

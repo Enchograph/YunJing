@@ -162,13 +162,8 @@ class CandidateItemUi(
     fun update(
         item: CandidateProto,
         highlighted: Boolean,
-        first: Boolean = false,
     ) {
-        val tColor = when {
-            highlighted -> hlTextColor
-            first -> runCatching { scope.color("first_candidate_text_color") }.getOrDefault(textColor)
-            else -> textColor
-        }
+        val tColor = if (highlighted) hlTextColor else textColor
         val cColor = if (highlighted) hlCommentColor else commentColor
         val cornerRadius = ctx.dp(theme.style.candidateCornerRadius)
         val contentColor = if (highlighted) hlBackColor else Color.TRANSPARENT

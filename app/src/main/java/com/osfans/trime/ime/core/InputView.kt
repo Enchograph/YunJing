@@ -454,16 +454,7 @@ class InputView(
      * The system back key collapses the expanded candidates instead of hiding
      * the whole input method. Other pages keep the old behaviour.
      */
-    fun handleBackPressed(): Boolean = when (navigator.currentRoute) {
-        is InputRoute.Candidates -> navigator.back()
-
-        is InputRoute.Sheet -> {
-            navigator.resetTo(InputRoute.Keyboard)
-            true
-        }
-
-        else -> false
-    }
+    fun handleBackPressed(): Boolean = if (navigator.currentRoute is InputRoute.Candidates) navigator.back() else false
 
     /** Forgets a manual landscape dock once the input view is hidden. */
     fun onInputViewHidden() {

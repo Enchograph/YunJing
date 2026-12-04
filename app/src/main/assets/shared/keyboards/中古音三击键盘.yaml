@@ -15,110 +15,6 @@ preset_keyboards:
     flick: true
     face_switch:
       mode: input_length
-    preedit_ipa:
-    - '0': p
-      '1': pʰ
-      '2': bʱ
-      '3': m
-      '5': t
-      '6': tʰ
-      '7': dʱ
-      '8': n
-      A: ȶ
-      B: ȶʰ
-      C: ȡʱ
-      D: ȵ
-      F: ts
-      G: tsʰ
-      H: dzʱ
-      I: s
-      J: z
-      K: tʃ
-      L: tʃʰ
-      M: dʒʱ
-      N: ʃ
-      O: ʐ
-      P: tɕ
-      Q: tɕʰ
-      R: dʑʱ
-      S: ɕ
-      T: ʑ
-      U: k
-      V: kʰ
-      W: ɡʱ
-      X: ŋ
-      Z: ''
-      a: x
-      b: ɣ
-      c: ɣ
-      d: j
-      e: l
-      f: nʑ
-    - '0': i
-      '1': a
-      '2': æ
-      '5': ə
-      '6': ɐ
-      A: u
-      B: ɔ
-      C: ɑ
-      D: ɒ
-      F: ie
-      G: iwe
-      H: iə
-      K: ĭe
-      L: ĭĕ
-      M: ĭɛ
-      N: ĭa
-      O: ĭæ
-      P: ĭə
-      Q: ĭɐ
-      U: ĭu
-      V: ĭo
-      W: ĭɑ
-      X: ĭɒ
-      Z: uə
-      a: uo
-      b: uɑ
-      c: uɒ
-      e: wi
-      f: wɐ
-      g: wa
-      h: wæ
-      j: ĭwe
-      k: ĭwĕ
-      l: ĭwɛ
-      m: ĭwa
-      o: ĭwu
-      p: ĭwə
-      q: ĭwo
-      r: ĭwɐ
-      t: ĭuĕ
-      u: ĭuə
-      v: ĭuɑ
-    - '1': 平
-      '2': 上
-      '3': 去
-      '6': i̯平
-      '7': i̯上
-      '8': i̯去
-      B: u̯平
-      C: u̯上
-      D: u̯去
-      G: m平
-      H: m上
-      I: m去
-      J: p̚入
-      L: n平
-      M: n上
-      N: n去
-      O: t̚入
-      Q: ŋ平
-      R: ŋ上
-      S: ŋ去
-      T: k̚入
-    preedit_pinyin: {}
-    preedit_pinyin_parts: []
     faces:
     - name: 段1
       keys:
@@ -139,14 +35,21 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 幫
+          center_short: 幫
           center_sub: p
           up: 滂
+          up_short: 滂
           up_sub: pʰ
           left: 並
+          left_short: 並
           left_sub: bʱ
           right: 明
+          right_short: 明
           right_sub: m
         click: '0'
         swipe_up: '1'
@@ -156,14 +59,21 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 端
+          center_short: 端
           center_sub: t
           up: 透
+          up_short: 透
           up_sub: tʰ
           left: 定
+          left_short: 定
           left_sub: dʱ
           right: 泥
+          right_short: 泥
           right_sub: n
         click: '5'
         swipe_up: '6'
@@ -173,14 +83,21 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 知
+          center_short: 知
           center_sub: ȶ
           up: 徹
+          up_short: 徹
           up_sub: ȶʰ
           left: 澄
+          left_short: 澄
           left_sub: ȡʱ
           right: 娘
+          right_short: 娘
           right_sub: ȵ
         click: A
         swipe_up: B
@@ -215,16 +132,24 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 精
+          center_short: 精
           center_sub: ts
           up: 清
+          up_short: 清
           up_sub: tsʰ
           left: 從
+          left_short: 從
           left_sub: dzʱ
           right: 心
+          right_short: 心
           right_sub: s
           down: 邪
+          down_short: 邪
           down_sub: z
         click: F
         swipe_up: G
@@ -235,16 +160,24 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 莊
+          center_short: 莊
           center_sub: tʃ
           up: 初
+          up_short: 初
           up_sub: tʃʰ
           left: 崇
+          left_short: 崇
           left_sub: dʒʱ
           right: 生
+          right_short: 生
           right_sub: ʃ
           down: 俟
+          down_short: 俟
           down_sub: ʐ
         click: K
         swipe_up: L
@@ -255,16 +188,24 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 章
+          center_short: 章
           center_sub: tɕ
           up: 昌
+          up_short: 昌
           up_sub: tɕʰ
           left: 船
+          left_short: 船
           left_sub: dʑʱ
           right: 書
+          right_short: 書
           right_sub: ɕ
           down: 常
+          down_short: 常
           down_sub: ʑ
         click: P
         swipe_up: Q
@@ -273,7 +214,7 @@ preset_keyboards:
         swipe_down: T
       - &id004
         label: ic@delete
-        click: Yunjing_clear
+        click: Escape
         width: 17.7
         height: 55
         key_text_size: 20
@@ -300,14 +241,21 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 見
+          center_short: 見
           center_sub: k
           up: 溪
+          up_short: 溪
           up_sub: kʰ
           left: 群
+          left_short: 群
           left_sub: ɡʱ
           right: 疑
+          right_short: 疑
           right_sub: ŋ
         click: U
         swipe_up: V
@@ -317,16 +265,24 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 影
+          center_short: 影
           center_sub: ∅
           up: 曉
+          up_short: 曉
           up_sub: x
           left: 匣
+          left_short: 匣
           left_sub: ɣ
           right: 云
+          right_short: 云
           right_sub: ɣ
           down: 以
+          down_short: 以
           down_sub: j
         click: Z
         swipe_up: a
@@ -337,10 +293,15 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: false
+        symbol_text_size: 11
         flick_labels:
           center: 來
+          center_short: 來
           center_sub: l
           up: 日
+          up_short: 日
           up_sub: nʑ
         click: e
         swipe_up: f
@@ -453,14 +414,12 @@ preset_keyboards:
         width: 18.4
         height: 59
         key_text_size: 20
-        key_back_color: mode_key_back_color
-        key_text_color: accent_color
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
         key_symbol_color: side_key_symbol_color
         hilited_key_back_color: key_pressed_back_color
-        hilited_key_text_color: accent_color
+        hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        key_border: 1
-        key_border_color: accent_line_color
         composing: 。
         composing_key_back_color: side_key_back_color
         composing_key_text_color: side_key_text_color
@@ -482,10 +441,16 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: i
+          center_short: i
           up: a
+          up_short: a
           left: æ
+          left_short: æ
         click: '0'
         swipe_up: '1'
         swipe_left: '2'
@@ -493,20 +458,32 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ə
+          center_short: ə
           up: ɐ
+          up_short: ɐ
         click: '5'
         swipe_up: '6'
       - label: ∅后
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: u
+          center_short: u
           up: ɔ
+          up_short: ɔ
           left: ɑ
+          left_short: ɑ
           right: ɒ
+          right_short: ɒ
         click: A
         swipe_up: B
         swipe_left: C
@@ -517,10 +494,16 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ie
+          center_short: ie
           up: iwe
+          up_short: iwe
           left: iə
+          left_short: iə
         click: F
         swipe_up: G
         swipe_left: H
@@ -528,12 +511,20 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ĭe
+          center_short: ĭe
           up: ĭĕ
+          up_short: ĭĕ
           left: ĭɛ
+          left_short: ĭɛ
           right: ĭa
+          right_short: ĭa
           down: ĭæ
+          down_short: ĭæ
         click: K
         swipe_up: L
         swipe_left: M
@@ -543,9 +534,14 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ĭə
+          center_short: ĭə
           up: ĭɐ
+          up_short: ĭɐ
         click: P
         swipe_up: Q
       - *id004
@@ -554,11 +550,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ĭu
+          center_short: ĭu
           up: ĭo
+          up_short: ĭo
           left: ĭɑ
+          left_short: ĭɑ
           right: ĭɒ
+          right_short: ĭɒ
         click: U
         swipe_up: V
         swipe_left: W
@@ -567,11 +570,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: uə
+          center_short: uə
           up: uo
+          up_short: uo
           left: uɑ
+          left_short: uɑ
           right: uɒ
+          right_short: uɒ
         click: Z
         swipe_up: a
         swipe_left: b
@@ -580,11 +590,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: wi
+          center_short: wi
           up: wɐ
+          up_short: wɐ
           left: wa
+          left_short: wa
           right: wæ
+          right_short: wæ
         click: e
         swipe_up: f
         swipe_left: g
@@ -595,11 +612,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ĭwe
+          center_short: ĭwe
           up: ĭwĕ
+          up_short: ĭwĕ
           left: ĭwɛ
+          left_short: ĭwɛ
           right: ĭwa
+          right_short: ĭwa
         click: j
         swipe_up: k
         swipe_left: l
@@ -608,11 +632,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ĭwu
+          center_short: ĭwu
           up: ĭwə
+          up_short: ĭwə
           left: ĭwo
+          left_short: ĭwo
           right: ĭwɐ
+          right_short: ĭwɐ
         click: o
         swipe_up: p
         swipe_left: q
@@ -621,10 +652,16 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           center: ĭuĕ
+          center_short: ĭuĕ
           up: ĭuə
+          up_short: ĭuə
           left: ĭuɑ
+          left_short: ĭuɑ
         click: t
         swipe_up: u
         swipe_left: v
@@ -665,14 +702,12 @@ preset_keyboards:
         width: 18.4
         height: 59
         key_text_size: 20
-        key_back_color: mode_key_back_color
-        key_text_color: accent_color
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
         key_symbol_color: side_key_symbol_color
         hilited_key_back_color: key_pressed_back_color
-        hilited_key_text_color: accent_color
+        hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        key_border: 1
-        key_border_color: accent_line_color
         composing: 。
         composing_key_back_color: side_key_back_color
         composing_key_text_color: side_key_text_color
@@ -694,10 +729,16 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           up: 平
+          up_short: 平
           left: 上
+          left_short: 上
           right: 去
+          right_short: 去
         click:
           label: 开尾
         swipe_up: '1'
@@ -707,10 +748,16 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           up: i̯平
+          up_short: 平
           left: i̯上
+          left_short: 上
           right: i̯去
+          right_short: 去
         click:
           label: -i
         swipe_up: '6'
@@ -720,10 +767,16 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 18
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           up: u̯平
+          up_short: 平
           left: u̯上
+          left_short: 上
           right: u̯去
+          right_short: 去
         click:
           label: -u
         swipe_up: B
@@ -735,11 +788,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           up: m平
+          up_short: 平
           left: m上
+          left_short: 上
           right: m去
+          right_short: 去
           down: p̚入
+          down_short: 入
         click:
           label: -m/-p
         swipe_up: G
@@ -750,11 +810,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           up: n平
+          up_short: 平
           left: n上
+          left_short: 上
           right: n去
+          right_short: 去
           down: t̚入
+          down_short: 入
         click:
           label: -n/-t
         swipe_up: L
@@ -765,11 +832,18 @@ preset_keyboards:
         width: 21.5
         height: 55
         key_text_size: 14
+        edge_labels: true
+        edge_center: true
+        symbol_text_size: 10
         flick_labels:
           up: ŋ平
+          up_short: 平
           left: ŋ上
+          left_short: 上
           right: ŋ去
+          right_short: 去
           down: k̚入
+          down_short: 入
         click:
           label: -ŋ/-k
         swipe_up: Q
@@ -889,14 +963,12 @@ preset_keyboards:
         width: 18.4
         height: 59
         key_text_size: 20
-        key_back_color: mode_key_back_color
-        key_text_color: accent_color
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
         key_symbol_color: side_key_symbol_color
         hilited_key_back_color: key_pressed_back_color
-        hilited_key_text_color: accent_color
+        hilited_key_text_color: side_key_text_color
         hilited_key_symbol_color: side_key_symbol_color
-        key_border: 1
-        key_border_color: accent_line_color
         composing: 。
         composing_key_back_color: side_key_back_color
         composing_key_text_color: side_key_text_color

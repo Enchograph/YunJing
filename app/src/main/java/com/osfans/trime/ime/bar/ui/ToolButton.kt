@@ -113,9 +113,8 @@ class ToolButton(context: Context, private val scope: ThemeScope) : GestureFrame
 
     /** Applies the tint of icon-only buttons; re-run on scheme switches. */
     private fun applyIconTint() {
-        val color = runCatching { scope.color("toolbar_icon_color") }
-            .getOrDefault(scope.colors.candidateTextColor)
-        image.imageTintList = ColorStateList.valueOf(color)
+        image.imageTintList =
+            ColorStateList.valueOf(scope.colors.candidateTextColor)
     }
 
     /** Applies scheme-dependent colors; re-run on scheme switches. */

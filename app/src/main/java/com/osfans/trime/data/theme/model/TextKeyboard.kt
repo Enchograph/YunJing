@@ -42,9 +42,6 @@ data class TextKeyboard(
     val faces: List<Face> = emptyList(),
     val faceSwitch: FaceSwitch = FaceSwitch(),
     val flick: Boolean = false,
-    val preeditIpa: List<Map<String, String>> = emptyList(),
-    val preeditPinyin: Map<String, String> = emptyMap(),
-    val preeditPinyinParts: List<Map<String, String>> = emptyList(),
 ) {
     enum class LabelTransform {
         NONE,
@@ -88,6 +85,11 @@ data class TextKeyboard(
         val rightSub: String = "",
         val upSub: String = "",
         val downSub: String = "",
+        val centerShort: String? = null,
+        val leftShort: String? = null,
+        val rightShort: String? = null,
+        val upShort: String? = null,
+        val downShort: String? = null,
     )
 
     @Serializable
@@ -98,6 +100,10 @@ data class TextKeyboard(
         val keyBorder: Int = -1,
         /** Continuous side column id; keys sharing it are drawn in one rounded container. */
         val columnStrip: String = "",
+        /** Draw the four flick labels around the group name, as the web prototype does. */
+        val edgeLabels: Boolean = false,
+        /** Draw the center value at the bottom-right corner as well. */
+        val edgeCenter: Boolean = true,
         val label: String = "",
         val labelSymbol: String = "",
         val hint: String = "",

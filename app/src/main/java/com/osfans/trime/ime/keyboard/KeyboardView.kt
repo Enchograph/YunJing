@@ -42,6 +42,7 @@ class KeyboardView(
             flickGuidePopup.show(
                 key,
                 it,
+                getChildAt(key.index),
                 (key.width - keyboard.horizontalGap).coerceAtLeast(1).toFloat(),
                 (key.height - keyboard.verticalGap).coerceAtLeast(1).toFloat(),
             )
@@ -170,9 +171,7 @@ class KeyboardView(
         val strips = keys.filter { it.columnStrip.isNotEmpty() }.groupBy { it.columnStrip }
         if (strips.isEmpty()) return
 
-        stripPaint.color = runCatching { ColorManager.getColor("side_key_back_color") }
-            .recoverCatching { ColorManager.getColor("key_back_color") }
-            .getOrDefault(0xFF242527.toInt())
+        stripPaint.color = ColorManager.getColor("side_key_back_color")
         val radius = dp(keyboard.roundCorner)
         val hInset = keyboard.horizontalGap / 2f
         val vInset = keyboard.verticalGap / 2f

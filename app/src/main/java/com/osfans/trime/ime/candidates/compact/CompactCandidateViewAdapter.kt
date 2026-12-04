@@ -74,7 +74,7 @@ open class CompactCandidateViewAdapter(
     ) {
         item ?: return
         val isHighlighted = position == highlightedIdx
-        holder.ui.update(item, isHighlighted, first = position == 0)
+        holder.ui.update(item, isHighlighted)
         holder.text = item.text
         holder.comment = item.comment
         holder.idx = position // unused

@@ -30,6 +30,7 @@ engine:
   translators:
     - table_translator
   filters:
+    - lua_filter@*yunjing_preedit_mc
     - uniquifier
 
 speller:

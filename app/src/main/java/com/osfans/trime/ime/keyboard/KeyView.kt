@@ -119,7 +119,7 @@ class KeyView(
                     KeyBehavior.DOUBLE_CLICK, KeyBehavior.LAZY_DOUBLE_CLICK,
                     KeyBehavior.SWIPE_UP, KeyBehavior.SWIPE_DOWN, KeyBehavior.SWIPE_LEFT, KeyBehavior.SWIPE_RIGHT,
                     ->
-                        resolveAction(behavior)?.let { processKeyAction(it, behavior) }
+                        key.getAction(behavior)?.let { processKeyAction(it, behavior) }
 
                     else -> {}
                 }
@@ -190,18 +190,6 @@ class KeyView(
             setPressedState(false)
             if (keyboard.isFlick) keyboardView.hideFlickGuide()
             dismissPopupPreview()
-        }
-    }
-
-    private fun resolveAction(behavior: KeyBehavior): KeyAction? {
-        val directionalSwipe = behavior == KeyBehavior.SWIPE_UP ||
-            behavior == KeyBehavior.SWIPE_DOWN ||
-            behavior == KeyBehavior.SWIPE_LEFT ||
-            behavior == KeyBehavior.SWIPE_RIGHT
-        return if (keyboard.isFlick && directionalSwipe) {
-            key.keyActions[behavior]
-        } else {
-            key.getAction(behavior)
         }
     }
 
@@ -308,7 +296,7 @@ class KeyView(
         }
 
         if (isFlickGroupKey() && label.isNotEmpty() && !label.isIconFont) {
-            drawFlickGroup(canvas, label, key.hint)
+            drawFlickGroup(canvas, label)
             return
         }
 
@@ -328,21 +316,16 @@ class KeyView(
     }
 
     /**
-     * Main keys of a flick keyboard print the group name and its members as
-     * one vertically centered pair, instead of a centered label with the hint
-     * pinned to the bottom.
+     * Main keys of a flick keyboard print the group name alone; the four
+     * flick labels sit at the edges, as in the web prototype.
      */
-    private fun isFlickGroupKey(): Boolean = keyboard.isFlick && key.columnStrip.isEmpty() && key.column in 1..3 && key.row in 0..3
+    private fun isFlickGroupKey(): Boolean = keyboard.isFlick && key.columnStrip.isEmpty() && key.flickLabels != null
 
     private fun drawFlickGroup(
         canvas: Canvas,
         label: String,
-        contents: String,
     ) {
         val labelSize = sp(key.keyTextSize.takeIf { it > 0f } ?: keyboardView.keyTextSize)
-        val contentsSize = sp(key.symbolTextSize.takeIf { it > 0f } ?: keyboardView.symbolTextSize)
-        val gap = dp(2)
-
         textPaint.apply {
             color = key.getTextColor()
             textSize = labelSize
@@ -350,25 +333,78 @@ class KeyView(
             clearShadowLayer()
         }
         textPaint.getFontMetrics(labelFontMetrics)
-        val labelHeight = labelFontMetrics.descent - labelFontMetrics.ascent
+        val centerX = (width - paddingLeft - paddingRight) / 2f + paddingLeft
+        val centerY = (height - paddingTop - paddingBottom) / 2f + paddingTop
+        val baseline = centerY - (labelFontMetrics.ascent + labelFontMetrics.descent) / 2f
+        canvas.drawText(label, centerX, baseline, textPaint)
+        if (key.edgeLabels) {
+            drawEdgeLabels(canvas)
+        }
+    }
 
+    private fun drawEdgeLabels(canvas: Canvas) {
+        val labels = key.flickLabels ?: return
+        val textSize = sp(key.symbolTextSize.takeIf { it > 0f } ?: keyboardView.symbolTextSize)
+        val insetV = dp(2)
+        val insetH = dp(3)
         symbolPaint.apply {
             color = key.getSymbolColor()
-            textSize = contentsSize
+            this.textSize = textSize
             typeface = theme.fonts.symbol
         }
         symbolPaint.getFontMetrics(symbolFontMetrics)
-        val contentsHeight = symbolFontMetrics.descent - symbolFontMetrics.ascent
-
-        val hasContents = contents.isNotEmpty()
-        val totalHeight = labelHeight + if (hasContents) gap + contentsHeight else 0f
         val centerX = (width - paddingLeft - paddingRight) / 2f + paddingLeft
-        val top = (height - paddingTop - paddingBottom) / 2f + paddingTop - totalHeight / 2f
+        val centerY = (height - paddingTop - paddingBottom) / 2f + paddingTop
 
-        canvas.drawText(label, centerX, top - labelFontMetrics.ascent, textPaint)
-        if (hasContents) {
-            canvas.drawText(contents, centerX, top + labelHeight + gap - symbolFontMetrics.ascent, symbolPaint)
+        fun draw(
+            text: String,
+            x: Float,
+            baseline: Float,
+            align: Paint.Align,
+        ) {
+            if (text.isEmpty()) return
+            symbolPaint.textAlign = align
+            canvas.drawText(text, x, baseline, symbolPaint)
         }
+
+        fun short(
+            text: String,
+            abbreviated: String?,
+        ): String = abbreviated ?: text
+
+        draw(
+            short(labels.up, labels.upShort),
+            centerX,
+            paddingTop + insetV - symbolFontMetrics.ascent,
+            Paint.Align.CENTER,
+        )
+        draw(
+            short(labels.down, labels.downShort),
+            centerX,
+            height - paddingBottom - insetV - symbolFontMetrics.descent,
+            Paint.Align.CENTER,
+        )
+        if (key.edgeCenter) {
+            draw(
+                short(labels.center, labels.centerShort),
+                (width - paddingRight - insetH).toFloat(),
+                height - paddingBottom - insetV - symbolFontMetrics.descent,
+                Paint.Align.RIGHT,
+            )
+        }
+        draw(
+            short(labels.left, labels.leftShort),
+            (paddingLeft + insetH).toFloat(),
+            centerY - (symbolFontMetrics.ascent + symbolFontMetrics.descent) / 2f,
+            Paint.Align.LEFT,
+        )
+        draw(
+            short(labels.right, labels.rightShort),
+            (width - paddingRight - insetH).toFloat(),
+            centerY - (symbolFontMetrics.ascent + symbolFontMetrics.descent) / 2f,
+            Paint.Align.RIGHT,
+        )
+        symbolPaint.textAlign = Paint.Align.CENTER
     }
 
     private val groupTypeface by lazy {

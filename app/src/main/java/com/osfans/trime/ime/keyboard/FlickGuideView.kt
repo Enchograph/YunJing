@@ -142,24 +142,21 @@ class FlickGuideView(context: Context) : View(context) {
         return path
     }
 
-    private fun color(
-        key: String,
-        fallback: Int,
-    ): Int = runCatching { ColorManager.getColor(key) }.getOrDefault(fallback)
+    private fun color(key: String): Int = ColorManager.getColor(key)
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        val baseBack = color("cross_back_color", color("key_back_color", 0xFF313234.toInt()))
-        val baseText = color("cross_text_color", color("key_text_color", 0xFFFFFFFF.toInt()))
-        val baseSub = color("cross_sub_color", color("key_symbol_color", 0xFFA1A1AA.toInt()))
-        val baseDir = color("cross_dir_color", ColorUtils.setAlphaComponent(baseText, 0x66))
-        val emptyBack = color("cross_empty_back_color", 0xFF1B1C1E.toInt())
-        val emptyText = color("cross_empty_text_color", 0xFF3A3B3D.toInt())
-        val invalidBack = color("cross_invalid_back_color", 0xFF5A3A3C.toInt())
-        val invalidText = color("cross_invalid_text_color", 0xFFFFB4A8.toInt())
-        val accentBack = color("accent_color", color("hilited_key_back_color", 0xFF4C9FFF.toInt()))
-        val accentText = color("accent_ink_color", 0xFFFFFFFF.toInt())
+        val baseBack = color("cross_back_color")
+        val baseText = color("cross_text_color")
+        val baseSub = color("cross_sub_color")
+        val baseDir = color("cross_dir_color")
+        val emptyBack = color("cross_empty_back_color")
+        val emptyText = color("cross_empty_text_color")
+        val invalidBack = color("cross_invalid_back_color")
+        val invalidText = color("cross_invalid_text_color")
+        val accentBack = color("accent_color")
+        val accentText = color("accent_ink_color")
         val accentDir = ColorUtils.setAlphaComponent(accentText, 0x6B)
         val accentSub = ColorUtils.setAlphaComponent(accentText, 0x8F)
 

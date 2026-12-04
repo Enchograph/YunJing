@@ -52,9 +52,6 @@ abstract class InputPage(override val di: DI) : DIAware {
      */
     open val showsBar: Boolean get() = true
 
-    /** Whether the page spans the screen, ignoring the board's side padding. */
-    open val fullBleed: Boolean get() = false
-
     /** Contents of the bar for pages that want a title, a back button or extra views. */
     open fun barSpec(): InputBarSpec? = null
 

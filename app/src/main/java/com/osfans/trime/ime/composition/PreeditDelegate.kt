@@ -21,7 +21,6 @@ import com.osfans.trime.data.theme.Theme
 import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.ime.broadcast.InputBroadcastReceiver
 import com.osfans.trime.ime.core.TouchEventReceiverWindow
-import com.osfans.trime.ime.keyboard.KeyboardPage
 import org.kodein.di.DI
 import org.kodein.di.DIAware
 import org.kodein.di.instance
@@ -44,7 +43,7 @@ class PreeditDelegate(override val di: DI) :
     private fun setupPreeditBackground(view: View) {
         val borderColor = theme.preedit.borderColor
             .takeIf { it.isNotEmpty() }
-            ?.let { runCatching { scope.color(it) }.getOrNull() }
+            ?.let { scope.color(it) }
             ?: scope.colors.borderColor
         view.background = PreeditBackgroundDrawable(
             fillColor = scope.colors.textBackColor,
@@ -158,24 +157,7 @@ class PreeditDelegate(override val di: DI) :
     }
 
     override fun onCompositionUpdate(data: CompositionProto) {
-        val formatted =
-            data.preedit?.let { raw ->
-                runCatching { KeyboardPage.currentKeyboard.formatPreedit(raw, data.cursorPos) }.getOrNull()
-            }
-        val shown =
-            if (formatted != null) {
-                data.copy(
-                    preedit = formatted.text,
-                    cursorPos = formatted.cursorPos,
-                    selStart = 0,
-                    selEnd = formatted.text.length,
-                )
-            } else {
-                data
-            }
-        ui.preedit.cursorPositionMapper =
-            formatted?.let { format -> { offset: Int -> format.rawBytePosition(offset) } }
-        ui.update(shown)
+        ui.update(data)
         ui.root.visibility = if (ui.visible) View.VISIBLE else View.INVISIBLE
         if (data.length > 0) {
             touchEventReceiverWindow.show()

@@ -193,8 +193,6 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                     "share_text" -> service.shareText()
                     "select_candidate" -> handleSelectCandidate(arg)
                     "yunjing_mode" -> handleYunjingMode()
-                    "yunjing_clear" -> handleYunjingClear()
-                    "yunjing_sheet" -> handleYunjingSheet(arg)
                     "switch_hide_key_symbol" -> switchHideKeySymbol()
                     "switch_hide_key_hint" -> switchHideKeyHint()
                     else -> handleIntentAction(action.command, arg)
@@ -325,24 +323,6 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                         }
                         if (target in enabled) api.selectSchema(target)
                     }
-                }
-            }
-
-            private fun handleYunjingClear() {
-                rime.launchOnReady { api ->
-                    service.lifecycleScope.launch {
-                        if (api.statusCached.isComposing) api.clearComposition()
-                    }
-                }
-            }
-
-            /** 符号 / 数字 / 表情抽屉：再次打开时替换当前抽屉而不是叠栈。 */
-            private fun handleYunjingSheet(arg: String) {
-                val route = InputRoute.Sheet(arg.ifEmpty { "symbols" })
-                if (navigator.currentRoute is InputRoute.Sheet) {
-                    navigator.replace(route)
-                } else {
-                    navigator.open(route)
                 }
             }
 

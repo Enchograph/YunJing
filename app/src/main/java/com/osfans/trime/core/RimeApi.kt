@@ -18,6 +18,12 @@ interface RimeApi {
 
     val compositionCached: CompositionProto
 
+    /** Raw input code of the active composition, before any preedit formatting. */
+    val rawInputCached: String
+
+    /** Caret position in [rawInputCached], in characters. */
+    val rawCaretCached: Int
+
     val hasMenu: Boolean
 
     val paging: Boolean

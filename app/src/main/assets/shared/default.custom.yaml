@@ -1,5 +1,0 @@
-patch:
-  schema_list:
-    - schema: yunjing_modern
-    - schema: yunjing_mc
-    - schema: pinyin_simp

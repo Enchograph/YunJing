@@ -52,6 +52,14 @@ class Rime :
     override var compositionCached = CompositionProto()
         private set
 
+    @Volatile
+    override var rawInputCached = ""
+        private set
+
+    @Volatile
+    override var rawCaretCached = 0
+        private set
+
     override var hasMenu: Boolean = false
         private set
 
@@ -430,6 +438,9 @@ class Rime :
     }
 
     private fun emitResponse(commit: CommitProto? = null) {
+        val context = getRimeContext()
+        rawInputCached = context.input
+        rawCaretCached = context.caretPos
         val response = getRimeResponse(pagingMode)
         handleRimeMessage(4, arrayOf(commit ?: response.commit))
         handlePreedit(response.composition)

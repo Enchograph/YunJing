@@ -148,6 +148,33 @@ tool_bar:             # 空闲状态工具条：布局 / 键盘 / 表情 / 文�
 # 最好保留一项，防止其他主题使用 __include 时无法加载
 fallback_colors:
   candidate_text_color: text_color
+  # 韵镜自定义色键：主题未显式定义时回退到原生色键
+  accent_color: hilited_key_back_color
+  accent_ink_color: hilited_key_text_color
+  side_key_back_color: key_back_color
+  side_key_text_color: key_text_color
+  side_key_symbol_color: key_symbol_color
+  key_pressed_back_color: hilited_key_back_color
+  inactive_key_back_color: off_key_back_color
+  inactive_key_text_color: off_key_text_color
+  inactive_key_symbol_color: off_key_symbol_color
+  empty_key_back_color: off_key_back_color
+  empty_key_text_color: off_key_text_color
+  toolbar_button_normal_color: key_back_color
+  toolbar_button_active_color: hilited_key_back_color
+  toolbar_icon_color: candidate_text_color
+  cross_back_color: key_back_color
+  cross_text_color: key_text_color
+  cross_sub_color: key_symbol_color
+  cross_dir_color: key_symbol_color
+  cross_empty_back_color: off_key_back_color
+  cross_empty_text_color: off_key_text_color
+  cross_invalid_back_color: hilited_off_key_back_color
+  cross_invalid_text_color: hilited_off_key_text_color
+  preedit_border_color: border_color
+  liquid_keyboard_background: keyboard_back_color
+  candidate_background: back_color
+  candidate_border_color: border_color
 # 以下值是程序内置的，你也可以在这里自定义，这会覆盖默认值
 #
 #  comment_text_color: candidate_text_color
@@ -241,24 +268,18 @@ preset_color_schemes:
     preedit_border_color: 0x24ffffff
     accent_color: 0x4c9fff
     accent_ink_color: 0xffffff
-    accent_line_color: 0x6b4c9fff
-    first_candidate_text_color: 0x4c9fff
     toolbar_icon_color: 0xa1a1aa
     toolbar_button_active_color: 0x12ffffff
     toolbar_button_normal_color: 0x00000000
     side_key_back_color: 0x242527
     side_key_text_color: 0xd1d1d6
     side_key_symbol_color: 0x8e8e93
-    mode_key_back_color: 0x294c9fff
-    symbol_key_back_color: 0x313234
-    sheet_tab_back_color: 0x242527
     inactive_key_back_color: 0x202123
     inactive_key_text_color: 0x6a6b6d
     inactive_key_symbol_color: 0x5c5d60
     empty_key_back_color: 0x1b1c1e
     empty_key_text_color: 0x3a3b3d
     key_pressed_back_color: 0x3a3b3d
-    cand_side_color: 0x8e8e93
     cross_back_color: 0x313234
     cross_text_color: 0xf2f2f7
     cross_sub_color: 0xa1a1aa
@@ -314,24 +335,18 @@ preset_color_schemes:
     preedit_border_color: 0x24233044
     accent_color: 0x3a7cd8
     accent_ink_color: 0xffffff
-    accent_line_color: 0x523a7cd8
-    first_candidate_text_color: 0x3a7cd8
     toolbar_icon_color: 0x7d838c
     toolbar_button_active_color: 0x0d000000
     toolbar_button_normal_color: 0x00000000
     side_key_back_color: 0xdde1ea
     side_key_text_color: 0x2c3138
     side_key_symbol_color: 0x6f757e
-    mode_key_back_color: 0x1a3a7cd8
-    symbol_key_back_color: 0xf2f3f5
-    sheet_tab_back_color: 0xf2f3f5
     inactive_key_back_color: 0xe2e2ea
     inactive_key_text_color: 0xb3b8c0
     inactive_key_symbol_color: 0xb3b8c0
     empty_key_back_color: 0xe2e2ea
     empty_key_text_color: 0xc3c7ce
     key_pressed_back_color: 0xd8dce2
-    cand_side_color: 0x8a8f98
     cross_back_color: 0xffffff
     cross_text_color: 0x111114
     cross_sub_color: 0x8a919b
@@ -870,7 +885,7 @@ liquid_keyboard:
       - Return2
       - clipboard_window
       - liquid_keyboard_switch
-  keyboards: [emoji, math, ascii, cn, history, symbollist, list, ids, symbol, tabs, pinyin, script_symbols, jp, grease, rusa, korea, lation, yinbiao, unit, yanwenzi, combing, emoji_full]  #tab列表
+  keyboards: [emoji, numbers, math, ascii, cn, history, symbollist, list, ids, symbol, tabs, pinyin, script_symbols, jp, grease, rusa, korea, lation, yinbiao, unit, yanwenzi, combing, emoji_full]  #tab列表
   tabs:
     name: 更多
     type: TABS
@@ -880,6 +895,10 @@ liquid_keyboard:
   emoji:
     type: SINGLE
     keys: "🙂😂🤣😆🙃😅🥺😎👀🙈🙉🙊☹😑😄🤐😨😱🌚🌝🤔❤💔🌹💣👌👍😣😥😮🙄😏😕😯😪😫😴😌🤑😉😋😎😍😘😚😛😜😝😒😓😔😲😷🤒😇🤓🤗🤕🙁😖😞😟😤😢😭😦😧😨😩😬😰😳😵😡😠☝✌🖕👎🙏🤘👏💪💋☘🍀🌸☕🍵🍺🍻🍦🍬🍚🍜🍲🍖🎂💤"
+  numbers:
+    type: SINGLE
+    name: numbers
+    keys: "1234567890+-*/=.%:;()[]{}¥$"
   emoji_full:
     type: SINGLE
     name: 全emoji
@@ -1082,11 +1101,10 @@ preset_keys:
   # rime狀態
   Mode_switch: {toggle: ascii_mode, send: SWITCH_CHARSET, states: [ 中文, 西文 ]}
   Yunjing_mode: {label: "ic@web", send: FUNCTION, command: yunjing_mode}
-  Yunjing_clear: {label: "ic@delete", send: FUNCTION, command: yunjing_clear}
-  Yunjing_symbols: {label: "ic@symbol", send: FUNCTION, command: yunjing_sheet, option: "symbols"}
-  Yunjing_numbers: {label: "123", send: FUNCTION, command: yunjing_sheet, option: "numbers"}
-  Yunjing_emoji: {label: "ic@emoticon", send: FUNCTION, command: yunjing_sheet, option: "emoji"}
-  Yunjing_help: {label: "ic@menu", send: FUNCTION, command: yunjing_sheet, option: "help"}
+  Yunjing_symbols: {label: "ic@symbol", send: FUNCTION, command: liquid_keyboard, option: "中文"}
+  Yunjing_numbers: {label: "123", send: FUNCTION, command: liquid_keyboard, option: "numbers"}
+  Yunjing_emoji: {label: "ic@emoticon", send: FUNCTION, command: liquid_keyboard, option: "emoji"}
+  Yunjing_help: {label: "ic@menu", send: FUNCTION, command: liquid_keyboard, option: "更多"}
   Zenkaku_Hankaku: {toggle: full_shape, send: SWITCH_CHARSET, states: [ 半角, 全角 ]}
   Henkan: {toggle: simplification, send: SWITCH_CHARSET, states: [ 漢字, 汉字 ]}
   Charset_switch: {toggle: extended_charset, send: SWITCH_CHARSET, states: [ 常用, 增廣 ]}

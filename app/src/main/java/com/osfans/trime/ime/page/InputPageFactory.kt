@@ -10,7 +10,6 @@ import com.osfans.trime.ime.candidates.unrolled.page.FlexboxUnrolledCandidatePag
 import com.osfans.trime.ime.clipboard.ClipboardPage
 import com.osfans.trime.ime.keyboard.KeyboardPage
 import com.osfans.trime.ime.segments.SegmentsPage
-import com.osfans.trime.ime.sheet.YunjingSheetPage
 import com.osfans.trime.ime.switches.SwitchOptionPage
 import com.osfans.trime.ime.symbol.LiquidPage
 import org.kodein.di.DI
@@ -35,6 +34,5 @@ class TrimeInputPageFactory(override val di: DI) :
         is InputRoute.Clipboard -> ClipboardPage(di, route.tab)
         is InputRoute.Segments -> SegmentsPage(di, route.text, route.sensitive)
         InputRoute.Candidates -> FlexboxUnrolledCandidatePage(di)
-        is InputRoute.Sheet -> YunjingSheetPage(di, route.tab)
     }
 }
