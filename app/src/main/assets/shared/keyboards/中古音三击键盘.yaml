@@ -92,27 +92,28 @@ preset_keyboards:
       t: ĭuĕ
       u: ĭuə
       v: ĭuɑ
-    - '1': ˥
-      '2': ˩
-      '3': ˥˩
-      '6': i̯˥
-      '7': i̯˩
-      '8': i̯˥˩
-      B: u̯˥
-      C: u̯˩
-      D: u̯˥˩
-      G: m˥
-      H: m˩
-      I: m˥˩
-      J: p̚˩
-      L: n˥
-      M: n˩
-      N: n˥˩
-      O: t̚˩
-      Q: ŋ˥
-      R: ŋ˩
-      S: ŋ˥˩
-      T: k̚˩
+    - '1': 平
+      '2': 上
+      '3': 去
+      '6': i̯平
+      '7': i̯上
+      '8': i̯去
+      B: u̯平
+      C: u̯上
+      D: u̯去
+      G: m平
+      H: m上
+      I: m去
+      J: p̚入
+      L: n平
+      M: n上
+      N: n去
+      O: t̚入
+      Q: ŋ平
+      R: ŋ上
+      S: ŋ去
+      T: k̚入
+    preedit_pinyin: {}
     faces:
     - name: 段1
       keys:
@@ -459,9 +460,9 @@ preset_keyboards:
         label_symbol: '1'
         hint: ↑平 ←上 →去
         flick_labels:
-          up: ˥
-          left: ˩
-          right: ˥˩
+          up: 平
+          left: 上
+          right: 去
         click:
           label: 开尾
         swipe_up: '1'
@@ -471,9 +472,9 @@ preset_keyboards:
         label_symbol: '6'
         hint: ↑i平 ←i上 →i去
         flick_labels:
-          up: i̯˥
-          left: i̯˩
-          right: i̯˥˩
+          up: i̯平
+          left: i̯上
+          right: i̯去
         click:
           label: -i
         swipe_up: '6'
@@ -483,9 +484,9 @@ preset_keyboards:
         label_symbol: B
         hint: ↑u平 ←u上 →u去
         flick_labels:
-          up: u̯˥
-          left: u̯˩
-          right: u̯˥˩
+          up: u̯平
+          left: u̯上
+          right: u̯去
         click:
           label: -u
         swipe_up: B
@@ -497,10 +498,10 @@ preset_keyboards:
         label_symbol: G
         hint: ↑m平 ←m上 →m去 ↓p入
         flick_labels:
-          up: m˥
-          left: m˩
-          right: m˥˩
-          down: p̚˩
+          up: m平
+          left: m上
+          right: m去
+          down: p̚入
         click:
           label: 唇 -m/-p
         swipe_up: G
@@ -511,10 +512,10 @@ preset_keyboards:
         label_symbol: L
         hint: ↑n平 ←n上 →n去 ↓t入
         flick_labels:
-          up: n˥
-          left: n˩
-          right: n˥˩
-          down: t̚˩
+          up: n平
+          left: n上
+          right: n去
+          down: t̚入
         click:
           label: 舌尖 -n/-t
         swipe_up: L
@@ -525,10 +526,10 @@ preset_keyboards:
         label_symbol: Q
         hint: ↑ŋ平 ←ŋ上 →ŋ去 ↓k入
         flick_labels:
-          up: ŋ˥
-          left: ŋ˩
-          right: ŋ˥˩
-          down: k̚˩
+          up: ŋ平
+          left: ŋ上
+          right: ŋ去
+          down: k̚入
         click:
           label: 舌根 -ŋ/-k
         swipe_up: Q

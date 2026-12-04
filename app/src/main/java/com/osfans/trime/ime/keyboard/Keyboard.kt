@@ -155,9 +155,13 @@ class Keyboard(
     val isFlick: Boolean = selfConfig?.flick == true
 
     val preeditIpa: List<Map<String, String>> = selfConfig?.preeditIpa.orEmpty()
+    val preeditPinyin: Map<String, String> = selfConfig?.preeditPinyin.orEmpty()
 
-    /** Joins each three-symbol group into one IPA syllable. */
+    /** Joins each three-symbol group into one IPA or pinyin syllable. */
     fun formatPreedit(code: String): String {
+        if (preeditPinyin.isNotEmpty()) {
+            return code.chunked(3).joinToString(" ") { preeditPinyin[it] ?: it }
+        }
         if (preeditIpa.isEmpty()) return code
         return code.chunked(3).joinToString(" ") { group ->
             buildString {

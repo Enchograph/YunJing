@@ -43,6 +43,7 @@ data class TextKeyboard(
     val faceSwitch: FaceSwitch = FaceSwitch(),
     val flick: Boolean = false,
     val preeditIpa: List<Map<String, String>> = emptyList(),
+    val preeditPinyin: Map<String, String> = emptyMap(),
 ) {
     enum class LabelTransform {
         NONE,
