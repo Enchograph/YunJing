@@ -3,9 +3,13 @@ preset_keyboards:
     name: 韵镜·中古
     author: 韵镜
     ascii_mode: 0
-    width: 24
-    height: 52
-    keyboard_height: 320
+    width: 21.5
+    height: 55
+    keyboard_height: 279
+    horizontal_gap: 5
+    vertical_gap: 5
+    round_corner: 11
+    key_border: 0
     columns: 5
     lock: true
     flick: true
@@ -114,204 +118,370 @@ preset_keyboards:
       S: ŋ去
       T: k̚入
     preedit_pinyin: {}
+    preedit_pinyin_parts: []
     faces:
     - name: 段1
       keys:
       - &id001
         label: ，
         click: ','
-        width: 14
-        height: 52
+        width: 17.7
+        height: 55
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        column_strip: left
       - label: 幫
-        label_symbol: '0'
-        hint: ↑滂 ←並 →明
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: p
-          up: pʰ
-          left: bʱ
-          right: m
+          center: 幫
+          center_sub: p
+          up: 滂
+          up_sub: pʰ
+          left: 並
+          left_sub: bʱ
+          right: 明
+          right_sub: m
         click: '0'
         swipe_up: '1'
         swipe_left: '2'
         swipe_right: '3'
       - label: 端
-        label_symbol: '5'
-        hint: ↑透 ←定 →泥
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: t
-          up: tʰ
-          left: dʱ
-          right: n
+          center: 端
+          center_sub: t
+          up: 透
+          up_sub: tʰ
+          left: 定
+          left_sub: dʱ
+          right: 泥
+          right_sub: n
         click: '5'
         swipe_up: '6'
         swipe_left: '7'
         swipe_right: '8'
       - label: 知
-        label_symbol: A
-        hint: ↑徹 ←澄 →娘
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: ȶ
-          up: ȶʰ
-          left: ȡʱ
-          right: ȵ
+          center: 知
+          center_sub: ȶ
+          up: 徹
+          up_sub: ȶʰ
+          left: 澄
+          left_sub: ȡʱ
+          right: 娘
+          right_sub: ȵ
         click: A
         swipe_up: B
         swipe_left: C
         swipe_right: D
       - &id002
-        label: 退格
+        label: ic@backspace
         click: BackSpace
-        width: 14
-        height: 52
+        width: 17.7
+        height: 55
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
       - &id003
         label: 。
         click: .
-        width: 14
-        height: 52
+        width: 17.7
+        height: 55
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        column_strip: left
       - label: 精
-        label_symbol: F
-        hint: ↑清 ←從 →心 ↓邪
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: ts
-          up: tsʰ
-          left: dzʱ
-          right: s
-          down: z
+          center: 精
+          center_sub: ts
+          up: 清
+          up_sub: tsʰ
+          left: 從
+          left_sub: dzʱ
+          right: 心
+          right_sub: s
+          down: 邪
+          down_sub: z
         click: F
         swipe_up: G
         swipe_left: H
         swipe_right: I
         swipe_down: J
       - label: 莊
-        label_symbol: K
-        hint: ↑初 ←崇 →生 ↓俟
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: tʃ
-          up: tʃʰ
-          left: dʒʱ
-          right: ʃ
-          down: ʐ
+          center: 莊
+          center_sub: tʃ
+          up: 初
+          up_sub: tʃʰ
+          left: 崇
+          left_sub: dʒʱ
+          right: 生
+          right_sub: ʃ
+          down: 俟
+          down_sub: ʐ
         click: K
         swipe_up: L
         swipe_left: M
         swipe_right: N
         swipe_down: O
       - label: 章
-        label_symbol: P
-        hint: ↑昌 ←船 →書 ↓常
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: tɕ
-          up: tɕʰ
-          left: dʑʱ
-          right: ɕ
-          down: ʑ
+          center: 章
+          center_sub: tɕ
+          up: 昌
+          up_sub: tɕʰ
+          left: 船
+          left_sub: dʑʱ
+          right: 書
+          right_sub: ɕ
+          down: 常
+          down_sub: ʑ
         click: P
         swipe_up: Q
         swipe_left: R
         swipe_right: S
         swipe_down: T
       - &id004
-        label: 重输
-        click: Escape
-        width: 14
-        height: 52
+        label: ic@delete
+        click: Yunjing_clear
+        width: 17.7
+        height: 55
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
       - &id005
         label: ？
         click: '?'
-        width: 14
-        height: 52
+        width: 17.7
+        height: 55
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        column_strip: left
       - label: 見
-        label_symbol: U
-        hint: ↑溪 ←群 →疑
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: k
-          up: kʰ
-          left: ɡʱ
-          right: ŋ
+          center: 見
+          center_sub: k
+          up: 溪
+          up_sub: kʰ
+          left: 群
+          left_sub: ɡʱ
+          right: 疑
+          right_sub: ŋ
         click: U
         swipe_up: V
         swipe_left: W
         swipe_right: X
       - label: 影
-        label_symbol: Z
-        hint: ↑曉 ←匣 →云 ↓以
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: ''
-          up: x
-          left: ɣ
-          right: ɣ
-          down: j
+          center: 影
+          center_sub: ∅
+          up: 曉
+          up_sub: x
+          left: 匣
+          left_sub: ɣ
+          right: 云
+          right_sub: ɣ
+          down: 以
+          down_sub: j
         click: Z
         swipe_up: a
         swipe_left: b
         swipe_right: c
         swipe_down: d
       - label: 來
-        label_symbol: e
-        hint: ↑日
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
-          center: l
-          up: nʑ
+          center: 來
+          center_sub: l
+          up: 日
+          up_sub: nʑ
         click: e
         swipe_up: f
       - &id006
-        label: 键盘
-        click: Keyboard_switch
-        width: 14
-        height: 52
+        label: ic@emoticon
+        click: Yunjing_emoji
+        width: 17.7
+        height: 55
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
       - &id007
         label: ！
         click: '!'
-        width: 14
-        height: 52
+        width: 17.7
+        height: 55
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        column_strip: left
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - &id008
-        label: 菜单
-        click: Menu
-        width: 14
-        height: 52
-      - &id009
-        label: 符号
-        click: Keyboard_symbols
-        long_click: Keyboard_number
-        width: 16
-        height: 44
-      - &id010
-        label: '123'
+        label: ic@menu
+        click: Yunjing_help
+        width: 17.7
+        height: 55
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+      - label: ic@symbol
+        click: Yunjing_symbols
+        width: 17.7
+        height: 59
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        long_click: Yunjing_numbers
+      - label: '123'
         click: Keyboard_number
-        width: 16
-        height: 44
-      - &id011
-        label: 空格
+        width: 18.4
+        height: 59
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        composing: ，
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
+      - label: 空格
         click: space
-        width: 36
-        height: 44
-      - &id012
-        click: Mode_switch
-        long_click: Menu
-        width: 16
-        height: 44
-      - &id013
-        label: 回车
+        width: 27.7
+        height: 59
+        key_text_size: 13
+      - label: ic@web
+        click: Yunjing_mode
+        width: 18.4
+        height: 59
+        key_text_size: 20
+        key_back_color: mode_key_back_color
+        key_text_color: accent_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: accent_color
+        hilited_key_symbol_color: side_key_symbol_color
+        key_border: 1
+        key_border_color: accent_line_color
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
+      - label: ic@keyboard_return
         click: Return
-        composing: Return1
-        long_click: CommitComment
-        width: 16
-        height: 44
+        width: 17.7
+        height: 59
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
     - name: 段2
       keys:
       - *id001
-      - label: i
-        label_symbol: '0'
-        hint: ↑a ←æ
+      - label: ∅前
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           center: i
           up: a
@@ -319,17 +489,19 @@ preset_keyboards:
         click: '0'
         swipe_up: '1'
         swipe_left: '2'
-      - label: ə
-        label_symbol: '5'
-        hint: ↑ɐ
+      - label: ∅央
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           center: ə
           up: ɐ
         click: '5'
         swipe_up: '6'
-      - label: u
-        label_symbol: A
-        hint: ↑ɔ ←ɑ →ɒ
+      - label: ∅后
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           center: u
           up: ɔ
@@ -341,9 +513,10 @@ preset_keyboards:
         swipe_right: D
       - *id002
       - *id003
-      - label: ie
-        label_symbol: F
-        hint: ↑iwe ←iə
+      - label: i/iw
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ie
           up: iwe
@@ -351,9 +524,10 @@ preset_keyboards:
         click: F
         swipe_up: G
         swipe_left: H
-      - label: ĭe
-        label_symbol: K
-        hint: ↑ĭĕ ←ĭɛ →ĭa ↓ĭæ
+      - label: ĭ前
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ĭe
           up: ĭĕ
@@ -365,9 +539,10 @@ preset_keyboards:
         swipe_left: M
         swipe_right: N
         swipe_down: O
-      - label: ĭə
-        label_symbol: P
-        hint: ↑ĭɐ
+      - label: ĭ央
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ĭə
           up: ĭɐ
@@ -375,9 +550,10 @@ preset_keyboards:
         swipe_up: Q
       - *id004
       - *id005
-      - label: ĭu
-        label_symbol: U
-        hint: ↑ĭo ←ĭɑ →ĭɒ
+      - label: ĭ后
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ĭu
           up: ĭo
@@ -387,9 +563,10 @@ preset_keyboards:
         swipe_up: V
         swipe_left: W
         swipe_right: X
-      - label: uə
-        label_symbol: Z
-        hint: ↑uo ←uɑ →uɒ
+      - label: u
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           center: uə
           up: uo
@@ -399,9 +576,10 @@ preset_keyboards:
         swipe_up: a
         swipe_left: b
         swipe_right: c
-      - label: wi
-        label_symbol: e
-        hint: ↑wɐ ←wa →wæ
+      - label: w
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           center: wi
           up: wɐ
@@ -413,9 +591,10 @@ preset_keyboards:
         swipe_right: h
       - *id006
       - *id007
-      - label: ĭwe
-        label_symbol: j
-        hint: ↑ĭwĕ ←ĭwɛ →ĭwa
+      - label: ĭw前
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ĭwe
           up: ĭwĕ
@@ -425,9 +604,10 @@ preset_keyboards:
         swipe_up: k
         swipe_left: l
         swipe_right: m
-      - label: ĭwu
-        label_symbol: o
-        hint: ↑ĭwə ←ĭwo →ĭwɐ
+      - label: ĭw后
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ĭwu
           up: ĭwə
@@ -437,9 +617,10 @@ preset_keyboards:
         swipe_up: p
         swipe_left: q
         swipe_right: r
-      - label: ĭuĕ
-        label_symbol: t
-        hint: ↑ĭuə ←ĭuɑ
+      - label: ĭu
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           center: ĭuĕ
           up: ĭuə
@@ -448,17 +629,71 @@ preset_keyboards:
         swipe_up: u
         swipe_left: v
       - *id008
-      - *id009
-      - *id010
-      - *id011
-      - *id012
-      - *id013
+      - label: ic@symbol
+        click: Yunjing_symbols
+        width: 17.7
+        height: 59
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        long_click: Yunjing_numbers
+      - label: '123'
+        click: Keyboard_number
+        width: 18.4
+        height: 59
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        composing: ，
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
+      - label: 空格
+        click: space
+        width: 27.7
+        height: 59
+        key_text_size: 13
+      - label: ic@web
+        click: Yunjing_mode
+        width: 18.4
+        height: 59
+        key_text_size: 20
+        key_back_color: mode_key_back_color
+        key_text_color: accent_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: accent_color
+        hilited_key_symbol_color: side_key_symbol_color
+        key_border: 1
+        key_border_color: accent_line_color
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
+      - label: ic@keyboard_return
+        click: Return
+        width: 17.7
+        height: 59
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
     - name: 段3
       keys:
       - *id001
       - label: 开尾
-        label_symbol: '1'
-        hint: ↑平 ←上 →去
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           up: 平
           left: 上
@@ -469,8 +704,9 @@ preset_keyboards:
         swipe_left: '2'
         swipe_right: '3'
       - label: -i
-        label_symbol: '6'
-        hint: ↑i平 ←i上 →i去
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           up: i̯平
           left: i̯上
@@ -481,8 +717,9 @@ preset_keyboards:
         swipe_left: '7'
         swipe_right: '8'
       - label: -u
-        label_symbol: B
-        hint: ↑u平 ←u上 →u去
+        width: 21.5
+        height: 55
+        key_text_size: 18
         flick_labels:
           up: u̯平
           left: u̯上
@@ -494,44 +731,47 @@ preset_keyboards:
         swipe_right: D
       - *id002
       - *id003
-      - label: 唇 -m/-p
-        label_symbol: G
-        hint: ↑m平 ←m上 →m去 ↓p入
+      - label: -m/-p
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           up: m平
           left: m上
           right: m去
           down: p̚入
         click:
-          label: 唇 -m/-p
+          label: -m/-p
         swipe_up: G
         swipe_left: H
         swipe_right: I
         swipe_down: J
-      - label: 舌尖 -n/-t
-        label_symbol: L
-        hint: ↑n平 ←n上 →n去 ↓t入
+      - label: -n/-t
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           up: n平
           left: n上
           right: n去
           down: t̚入
         click:
-          label: 舌尖 -n/-t
+          label: -n/-t
         swipe_up: L
         swipe_left: M
         swipe_right: N
         swipe_down: O
-      - label: 舌根 -ŋ/-k
-        label_symbol: Q
-        hint: ↑ŋ平 ←ŋ上 →ŋ去 ↓k入
+      - label: -ŋ/-k
+        width: 21.5
+        height: 55
+        key_text_size: 14
         flick_labels:
           up: ŋ平
           left: ŋ上
           right: ŋ去
           down: k̚入
         click:
-          label: 舌根 -ŋ/-k
+          label: -ŋ/-k
         swipe_up: Q
         swipe_left: R
         swipe_right: S
@@ -541,26 +781,133 @@ preset_keyboards:
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - *id006
       - *id007
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - label: ·
         click:
           label: ·
+        width: 21.5
+        height: 55
+        key_text_size: 17
+        key_back_color: empty_key_back_color
+        key_text_color: empty_key_text_color
+        key_symbol_color: empty_key_text_color
+        hilited_key_back_color: empty_key_back_color
+        hilited_key_text_color: empty_key_text_color
+        hilited_key_symbol_color: empty_key_text_color
       - *id008
-      - *id009
-      - *id010
-      - *id011
-      - *id012
-      - *id013
+      - label: ic@symbol
+        click: Yunjing_symbols
+        width: 17.7
+        height: 59
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        long_click: Yunjing_numbers
+      - label: '123'
+        click: Keyboard_number
+        width: 18.4
+        height: 59
+        key_text_size: 17
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color
+        composing: ，
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
+      - label: 空格
+        click: space
+        width: 27.7
+        height: 59
+        key_text_size: 13
+      - label: ic@web
+        click: Yunjing_mode
+        width: 18.4
+        height: 59
+        key_text_size: 20
+        key_back_color: mode_key_back_color
+        key_text_color: accent_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: accent_color
+        hilited_key_symbol_color: side_key_symbol_color
+        key_border: 1
+        key_border_color: accent_line_color
+        composing: 。
+        composing_key_back_color: side_key_back_color
+        composing_key_text_color: side_key_text_color
+      - label: ic@keyboard_return
+        click: Return
+        width: 17.7
+        height: 59
+        key_text_size: 20
+        key_back_color: side_key_back_color
+        key_text_color: side_key_text_color
+        key_symbol_color: side_key_symbol_color
+        hilited_key_back_color: key_pressed_back_color
+        hilited_key_text_color: side_key_text_color
+        hilited_key_symbol_color: side_key_symbol_color

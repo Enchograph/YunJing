@@ -231,7 +231,13 @@ class ThemeDslExpanderTest :
 
         Given("the built-in trime.yaml") {
             val file = File("src/main/assets/shared/trime.yaml")
-            val expanded = ThemeDslExpander.expand("trime", ThemeTestSupport.yaml.parseToYamlNode(file.readText())) { null }
+            val assetsRoot = File("src/main/assets/shared").canonicalFile
+            val expanded = ThemeDslExpander.expand("trime", ThemeTestSupport.yaml.parseToYamlNode(file.readText())) { id ->
+                val include = File(assetsRoot, "$id.yaml").canonicalFile
+                include
+                    .takeIf { it.isFile && it.toPath().startsWith(assetsRoot.toPath()) }
+                    ?.let { ThemeTestSupport.yaml.parseToYamlNode(it.readText()) }
+            }
 
             Then("the 'letter' keyboard inherits the default keyboard") {
                 val keyboards = expanded.pairs!!["preset_keyboards"]!!.mapping!!

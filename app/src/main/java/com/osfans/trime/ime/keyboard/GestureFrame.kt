@@ -323,7 +323,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
     }
 
     companion object {
-        private const val FLICK_TRAVEL_DP = 12f
+        private const val FLICK_TRAVEL_DP = 14f
         private val swipeTravel by AppPrefs.defaultInstance().keyboard.swipeTravel
         private val swipeVelocity by AppPrefs.defaultInstance().keyboard.swipeVelocity
         private val longPressTimeout by AppPrefs.defaultInstance().keyboard.longPressTimeout

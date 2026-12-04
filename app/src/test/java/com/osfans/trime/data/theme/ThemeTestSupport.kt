@@ -12,9 +12,9 @@ import java.io.File
 /**
  * Decodes a theme from its source file, expanding the librime DSL subset the same way
  * [ThemeLoader] does but skipping the librime deploy step, which needs rime_jni and is
- * unavailable in JVM unit tests. Cross-file references cannot be resolved here; the
- * built-in themes only use same-file ones. Paths are relative to the app module directory
- * (the unit-test working directory).
+ * unavailable in JVM unit tests. Cross-file references resolve inside the shipped
+ * assets tree, so the built-in theme can include its keyboards. Paths are relative to
+ * the app module directory (the unit-test working directory).
  */
 object ThemeTestSupport {
     /** The parser themes are read with in production, so fixtures see the same configuration. */
@@ -27,7 +27,14 @@ object ThemeTestSupport {
         val file = File(relativePath)
         check(file.isFile) { "Theme fixture not found: $relativePath (cwd=${File(".").absolutePath})" }
         val node = yaml.parseToYamlNode(file.readText())
-        val expanded = ThemeDslExpander.expand(file.nameWithoutExtension, node) { null }
+        val assetsDir = File("src/main/assets/shared")
+        val assetsRoot = assetsDir.canonicalFile
+        val expanded = ThemeDslExpander.expand(file.nameWithoutExtension, node) { resourceId ->
+            val include = File(assetsDir, "$resourceId.yaml").canonicalFile
+            include
+                .takeIf { it.isFile && it.toPath().startsWith(assetsRoot.toPath()) }
+                ?.let { yaml.parseToYamlNode(it.readText()) }
+        }
         val mapping = expanded.mapping
             ?: error("$relativePath: YAML root is not a mapping")
         return yaml.decodeFromYamlNode<Theme>(mapping) to mapping

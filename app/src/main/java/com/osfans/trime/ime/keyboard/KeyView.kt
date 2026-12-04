@@ -12,6 +12,7 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.KeyEvent
 import com.mikepenz.iconics.IconicsDrawable
@@ -296,10 +297,19 @@ class KeyView(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        drawBackground(canvas, key)
+        // Strip keys share the container drawn by KeyboardView; only their
+        // pressed state paints over it.
+        if (key.columnStrip.isEmpty() || key.isPressed) {
+            drawBackground(canvas, key)
+        }
 
         val label = key.getLabel().let {
             if (it == "enter_labels") keyboardView.labelEnter else it
+        }
+
+        if (isFlickGroupKey() && label.isNotEmpty() && !label.isIconFont) {
+            drawFlickGroup(canvas, label, key.hint)
+            return
         }
 
         if (label.isNotEmpty()) {
@@ -315,6 +325,54 @@ class KeyView(
         if (hint.isNotEmpty()) {
             drawSymbol(canvas, hint, isTop = false)
         }
+    }
+
+    /**
+     * Main keys of a flick keyboard print the group name and its members as
+     * one vertically centered pair, instead of a centered label with the hint
+     * pinned to the bottom.
+     */
+    private fun isFlickGroupKey(): Boolean = keyboard.isFlick && key.columnStrip.isEmpty() && key.column in 1..3 && key.row in 0..3
+
+    private fun drawFlickGroup(
+        canvas: Canvas,
+        label: String,
+        contents: String,
+    ) {
+        val labelSize = sp(key.keyTextSize.takeIf { it > 0f } ?: keyboardView.keyTextSize)
+        val contentsSize = sp(key.symbolTextSize.takeIf { it > 0f } ?: keyboardView.symbolTextSize)
+        val gap = dp(2)
+
+        textPaint.apply {
+            color = key.getTextColor()
+            textSize = labelSize
+            typeface = groupTypeface
+            clearShadowLayer()
+        }
+        textPaint.getFontMetrics(labelFontMetrics)
+        val labelHeight = labelFontMetrics.descent - labelFontMetrics.ascent
+
+        symbolPaint.apply {
+            color = key.getSymbolColor()
+            textSize = contentsSize
+            typeface = theme.fonts.symbol
+        }
+        symbolPaint.getFontMetrics(symbolFontMetrics)
+        val contentsHeight = symbolFontMetrics.descent - symbolFontMetrics.ascent
+
+        val hasContents = contents.isNotEmpty()
+        val totalHeight = labelHeight + if (hasContents) gap + contentsHeight else 0f
+        val centerX = (width - paddingLeft - paddingRight) / 2f + paddingLeft
+        val top = (height - paddingTop - paddingBottom) / 2f + paddingTop - totalHeight / 2f
+
+        canvas.drawText(label, centerX, top - labelFontMetrics.ascent, textPaint)
+        if (hasContents) {
+            canvas.drawText(contents, centerX, top + labelHeight + gap - symbolFontMetrics.ascent, symbolPaint)
+        }
+    }
+
+    private val groupTypeface by lazy {
+        Typeface.create(theme.fonts.key, Typeface.BOLD)
     }
 
     private fun drawBackground(canvas: Canvas, k: Key) {

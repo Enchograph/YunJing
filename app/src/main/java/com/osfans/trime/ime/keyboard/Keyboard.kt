@@ -156,6 +156,7 @@ class Keyboard(
 
     val preeditIpa: List<Map<String, String>> = selfConfig?.preeditIpa.orEmpty()
     val preeditPinyin: Map<String, String> = selfConfig?.preeditPinyin.orEmpty()
+    val preeditPinyinParts: List<Map<String, String>> = selfConfig?.preeditPinyinParts.orEmpty()
 
     /**
      * Formatted preedit plus the mapping needed to turn a tap in the display
@@ -204,7 +205,7 @@ class Keyboard(
             if (boundaries[done] < 0) boundaries[done] = display.length
             if (preeditPinyin.isNotEmpty()) {
                 val start = display.length
-                val token = preeditPinyin[group] ?: group
+                val token = preeditPinyin[group] ?: composePinyinParts(group)
                 display.append(token)
                 group.indices.forEach { i ->
                     boundaries[done + i + 1] = start + token.length * (i + 1) / group.length
@@ -233,6 +234,21 @@ class Keyboard(
             code.substring(0, i).toByteArray(Charsets.UTF_8).size
         }
         return PreeditFormat(text, caretDisplay, shifted, rawBytes)
+    }
+
+    /**
+     * Joins the per-segment display names for a code that has no dictionary
+     * entry yet, so the preedit never falls back to raw symbol codes.
+     */
+    private fun composePinyinParts(group: String): String {
+        if (preeditPinyinParts.isEmpty()) return group
+        return buildString {
+            group.forEachIndexed { index, symbol ->
+                val piece = preeditPinyinParts.getOrNull(index)?.get(symbol.toString())
+                    ?: symbol.toString()
+                append(piece)
+            }
+        }
     }
 
     init {
@@ -293,7 +309,6 @@ class Keyboard(
 
         // determine row count, row heights, total row weights; does not create Key objects
         for (key in keys) {
-
             // determine the width weight of this key
             val keyWidthWeight =
                 if (key.width == 0f && key.click.orAbsent != null) keyboardKeyWidth else key.width
@@ -363,7 +378,6 @@ class Keyboard(
 
         // create Key objects, assign position, size, offsets
         for (textKey in keys) {
-
             val keyWidthWeight =
                 if (textKey.width == 0f && textKey.click.orAbsent != null) keyboardKeyWidth else textKey.width
 

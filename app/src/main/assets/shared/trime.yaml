@@ -6,52 +6,52 @@
 # encoding: utf-8
 
 config_version: "3.0"
-name: 預設 #方案名稱
+name: 韵镜 #方案名稱
 author: osfans #作者資訊
 
 style:
   auto_caps: false #自動句首大寫:true|false
-  candidate_font: han.ttf #候選字型
-  candidate_padding: 5 #候選項內邊距
+  candidate_font: serif #候選字型
+  candidate_padding: 10 #候選項內邊距
   candidate_spacing: 0.0 #候选分割线
-  candidate_text_size: 22 #候選字號
-  candidate_text_vertical_bias: 1.0 #候选文本垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
-  candidate_view_height: 28 #候選區高度
-  #candidate_corner_radius: 4 #候選項圓角半徑
-  comment_font: comment.ttf #編碼提示字型
-  comment_height: 12 #编码提示区高度（仅 top 模式约束高度，其余模式与 candidate_view_height 无区别）
+  candidate_text_size: 19 #候選字號
+  candidate_text_vertical_bias: 0.5 #候选文本垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
+  candidate_view_height: 48 #候選區高度
+  candidate_corner_radius: 7 #候選項圓角半徑
+  comment_font: serif #編碼提示字型
+  comment_height: 0 #编码提示区高度（仅 top 模式约束高度，其余模式与 candidate_view_height 无区别）
   comment_position: right #编码提示布局位置：right / top / overlay
   comment_vertical_bias: 0.0 #编码提示垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
-  comment_text_size: 10 #編碼提示字號
-  hanb_font: hanb.ttf #擴充字型
-  horizontal_gap: 1 #鍵水平間距
-  keyboard_padding: 0 #竖屏模式下，屏幕左右两侧与键盘的距离（曲面屏减少误触）
+  comment_text_size: 9 #編碼提示字號
+  hanb_font: serif #擴充字型
+  horizontal_gap: 5 #鍵水平間距
+  keyboard_padding: 16 #竖屏模式下，屏幕左右两侧与键盘的距离（曲面屏减少误触）
   keyboard_padding_left: 0 #竖屏屏模式下，左手键盘布局，屏幕左侧与键盘的距离
   keyboard_padding_right: 40 #竖屏屏模式下，左手键盘布局，屏幕右侧与键盘的距离
   keyboard_padding_bottom: 0 #竖屏模式下，屏幕下边缘与键盘的距离（避免误触发全面屏手势）
-  keyboard_padding_land: 40 #横屏模式下，屏幕左右两侧与键盘的距离（避免横屏按键过度拉伸变形）
+  keyboard_padding_land: 16 #横屏模式下，屏幕左右两侧与键盘的距离（避免横屏按键过度拉伸变形）
   keyboard_padding_land_bottom: 0 #横屏模式下，屏幕下侧与键盘的距离
-  key_font: symbol.ttf #鍵盤字型
-  key_height: 44 #鍵高
-  key_long_text_size: 14 #長標籤字號
-  key_text_size: 22 #鍵字號
+  key_font: serif #鍵盤字型
+  key_height: 55 #鍵高
+  key_long_text_size: 15 #長標籤字號
+  key_text_size: 18 #鍵字號
   key_width: 10.0 #鍵寬，佔螢幕寬的百分比
-  label_text_size: 22 #標籤字號
-  label_font: label.ttf #編標籤字型
-  latin_font: latin.ttf #西文字型
-  keyboard_height: 250 #锁定键盘高度，避免切换时键盘高度变化而造成闪烁
-  keyboard_height_land: 200 #锁定横屏下键盘高度，避免切换时键盘高度变化而造成闪烁
-  preview_font: latin.ttf #按鍵提示字型
+  label_text_size: 18 #標籤字號
+  label_font: serif #編標籤字型
+  latin_font: serif #西文字型
+  keyboard_height: 279 #锁定键盘高度，避免切换时键盘高度变化而造成闪烁
+  keyboard_height_land: 259 #锁定横屏下键盘高度，避免切换时键盘高度变化而造成闪烁
+  preview_font: serif #按鍵提示字型
   preview_height: 60 #按鍵提示高度
   preview_offset: -12 #按鍵提示縱向偏移
-  preview_text_size: 40 #按鍵提示字號
+  preview_text_size: 30 #按鍵提示字號
   reset_ascii_mode_on_focus_change: false #焦点变更弹起输入法软键盘时，重置 ascii_mode
-  round_corner: 8 #按鍵圓角半徑
+  round_corner: 11 #按鍵圓角半徑
   shadow_radius: 0.0 #按鍵陰影半徑
-  symbol_font: symbol.ttf #符號字型
-  symbol_text_size: 10 #符號字號
-  text_font: latin.ttf #編碼字型
-  vertical_gap: 1 #鍵盤行距
+  symbol_font: serif #符號字型
+  symbol_text_size: 9 #符號字號
+  text_font: serif #編碼字型
+  vertical_gap: 5 #鍵盤行距
   #background_folder: #背景图保存在background目录下的哪个子目录
   enter_label_mode: 0  #是否使用App提供的ActionLabel内容作为Enter键的文本（由于多数App没有适配ActionLable，实际影响不大）。0不使用，1只使用actionlabel，2优先使用，3当其他方式没有获得label时才读取actionlabel
   enter_labels:  # 定义Enter键的文本
@@ -64,12 +64,16 @@ style:
     default: Enter   # 定义默认Enter键的文本
 
 preedit:                  # 预编辑文本视图参数
-  horizontal_padding: 8     # 横向内边距（整数）
-#  alpha: 0.8                 # 透明度（0-1，浮点）
-  top_start_radius: 4       # 始上端圆角（浮点）
-  top_end_radius: 4         # 末上端圆角（浮点）
+  horizontal_padding: 14    # 横向内边距（整数）
+  vertical_padding: 6       # 纵向内边距（整数）
+  height: 30                # 最小高度（整数）
+  border: 1                 # 上侧与右侧描边宽度（整数）
+  border_color: preedit_border_color # 描边颜色
+  alpha: 1.0                # 透明度（0-1，浮点）
+  top_start_radius: 0       # 始上端圆角（浮点）
+  top_end_radius: 0         # 末上端圆角（浮点）
   foreground:               # 前景样式
-    font_size: 16             # 预编辑字体大小（浮点）
+    font_size: 14             # 预编辑字体大小（浮点）
 
 window:               # 候选窗口（悬浮窗）参数
   insets:               # 窗口内边距
@@ -87,6 +91,59 @@ window:               # 候选窗口（悬浮窗）参数
     label_font_size: 20   # 序号字体大小（浮点）
     text_font_size: 20    # 文字字体大小（浮点）
     comment_font_size: 16  # 注释字体大小（浮点）
+
+tool_bar:             # 空闲状态工具条：布局 / 键盘 / 表情 / 文本 / 语音 / 收起
+  button_spacing: 0
+  button_font: serif
+  back_style: "ic@arrow-left"
+  primary_button:
+    background: &toolbar_bg
+      type: circle
+      corner_radius: 12
+      normal: toolbar_button_normal_color
+      highlight: toolbar_button_active_color
+      vertical_inset: 6
+      horizontal_inset: 6
+    foreground: &toolbar_fg
+      style: "ic@view_module"
+      normal: toolbar_icon_color
+      highlight: accent_color
+      padding: 6
+      font_size: 23
+    action: Menu
+  buttons:
+    - background: *toolbar_bg
+      foreground:
+        style: "ic@keyboard"
+        normal: toolbar_icon_color
+        highlight: accent_color
+        padding: 6
+        font_size: 23
+      action: Settings
+    - background: *toolbar_bg
+      foreground:
+        style: "ic@emoticon"
+        normal: toolbar_icon_color
+        highlight: accent_color
+        padding: 6
+        font_size: 23
+      action: Yunjing_emoji
+    - background: *toolbar_bg
+      foreground:
+        style: "ic@cursor_text"
+        normal: toolbar_icon_color
+        highlight: accent_color
+        padding: 6
+        font_size: 23
+      action: clipboard_window
+    - background: *toolbar_bg
+      foreground:
+        style: "ic@microphone"
+        normal: toolbar_icon_color
+        highlight: accent_color
+        padding: 6
+        font_size: 23
+      action: VOICE_ASSIST
 
 # 最好保留一项，防止其他主题使用 __include 时无法加载
 fallback_colors:
@@ -138,41 +195,151 @@ fallback_colors:
 #  long_text_back_color: key_back_color #长文本按键的背景(剪贴板）
 
 preset_color_schemes:
-  default:
-    name: 預設／default #方案名稱
-    author: osfans #作者資訊
-    back_color: 0xe4e7e9 #候選區背景
-    border_color: 0xc1c7ca #邊框
-    candidate_separator_color: 0xc1c7ca #候選分割背景
-    candidate_text_color: 0x5a676e #候選文字
-    comment_text_color: 0x7b868c #提示
-    hilited_back_color: 0xccd3d7da #標明編碼背景
-    hilited_candidate_back_color: 0xd3d7da #標明候選背景
-    hilited_candidate_text_color: 0x000000 #標明候選文字
-    hilited_comment_text_color: 0x000000 #標明提示
-    hilited_key_back_color: 0xd3d7da #標明按鍵背景
-    hilited_key_symbol_color: 0x000000 #標明按鍵符號
-    hilited_key_text_color: 0x000000 #標明按鍵文字
-    hilited_off_key_back_color: 0xd3d7da #標明按鍵關閉狀態背景
-    hilited_off_key_text_color: 0x000000 #標明按鍵關閉狀態文字
-    hilited_on_key_back_color: 0xd3d7da #標明按鍵打開狀態背景
-    hilited_on_key_text_color: 0x000000 #標明按鍵打開狀態文字
-    hilited_text_color: 0x23948e #標明編碼
-    key_back_color: 0xeceff1 #按鍵背景
-    #key_border_color: 0xeceff1 #按鍵邊框
-    key_symbol_color: 0x5f6b73 #按鍵符號
-    key_text_color: 0x37474f #按鍵文字
-    keyboard_back_color: 0xffffff #鍵盤背景
-    label_color: 0x000000 #標籤
-    off_key_back_color: 0xd3d7da #按鍵關閉狀態背景
-    off_key_text_color: 0x000000 #按鍵關閉狀態文字
-    on_key_back_color: 0x23948e #按鍵打開狀態背景
-    on_key_text_color: 0x37474f #按鍵打開狀態文字
-    preview_back_color: 0x55bfbfbf #按鍵提示背景
-    preview_text_color: 0x23948e #按鍵提示文字
-    shadow_color: 0x000000 #按鍵文字陰影
-    text_color: 0x5a676e #編碼
-    text_back_color: 0xcce4e7e9 #編碼區背景
+  default:                      # 韵镜·暗（默认）
+    name: 韵镜·暗
+    author: 韵镜
+    light_scheme: yunjing_light
+    back_color: 0x151618
+    border_color: 0x151618
+    candidate_background: 0x151618
+    candidate_border_color: 0x151618
+    candidate_separator_color: 0x12ffffff
+    candidate_text_color: 0xf2f2f7
+    comment_text_color: 0x8e8e93
+    hilited_back_color: 0x284c9fff
+    hilited_candidate_back_color: 0x12ffffff
+    hilited_candidate_text_color: 0xf2f2f7
+    hilited_comment_text_color: 0x8e8e93
+    hilited_key_back_color: 0x424346
+    hilited_key_symbol_color: 0xa1a1aa
+    hilited_key_text_color: 0xf2f2f7
+    hilited_off_key_back_color: 0x3a3b3d
+    hilited_off_key_text_color: 0xd1d1d6
+    hilited_on_key_back_color: 0x4c9fff
+    hilited_on_key_text_color: 0xffffff
+    hilited_text_color: 0x4c9fff
+    key_back_color: 0x313234
+    key_border_color: 0x00313234
+    key_symbol_color: 0xa1a1aa
+    key_text_color: 0xf2f2f7
+    keyboard_back_color: 0x151618
+    keyboard_background: 0x151618
+    root_background: 0x151618
+    label_color: 0x8e8e93
+    liquid_keyboard_background: 0x1c1d1f
+    off_key_back_color: 0x242527
+    off_key_border_color: 0x00242527
+    off_key_symbol_color: 0x8e8e93
+    off_key_text_color: 0xd1d1d6
+    on_key_back_color: 0x284c9fff
+    on_key_text_color: 0x4c9fff
+    preview_back_color: 0x313234
+    preview_text_color: 0xf2f2f7
+    shadow_color: 0x000000
+    text_back_color: 0xe61b1c1e
+    text_color: 0xf2f2f7
+    preedit_border_color: 0x24ffffff
+    accent_color: 0x4c9fff
+    accent_ink_color: 0xffffff
+    accent_line_color: 0x6b4c9fff
+    first_candidate_text_color: 0x4c9fff
+    toolbar_icon_color: 0xa1a1aa
+    toolbar_button_active_color: 0x12ffffff
+    toolbar_button_normal_color: 0x00000000
+    side_key_back_color: 0x242527
+    side_key_text_color: 0xd1d1d6
+    side_key_symbol_color: 0x8e8e93
+    mode_key_back_color: 0x294c9fff
+    symbol_key_back_color: 0x313234
+    sheet_tab_back_color: 0x242527
+    inactive_key_back_color: 0x202123
+    inactive_key_text_color: 0x6a6b6d
+    inactive_key_symbol_color: 0x5c5d60
+    empty_key_back_color: 0x1b1c1e
+    empty_key_text_color: 0x3a3b3d
+    key_pressed_back_color: 0x3a3b3d
+    cand_side_color: 0x8e8e93
+    cross_back_color: 0x313234
+    cross_text_color: 0xf2f2f7
+    cross_sub_color: 0xa1a1aa
+    cross_dir_color: 0x66ffffff
+    cross_empty_back_color: 0x1b1c1e
+    cross_empty_text_color: 0x3a3b3d
+    cross_invalid_back_color: 0x5a3a3c
+    cross_invalid_text_color: 0xffb4a8
+
+  yunjing_light:                # 韵镜·亮
+    name: 韵镜·亮
+    author: 韵镜
+    dark_scheme: default
+    back_color: 0xf5f6fa
+    border_color: 0xf5f6fa
+    candidate_background: 0xf5f6fa
+    candidate_border_color: 0xf5f6fa
+    candidate_separator_color: 0x0d000000
+    candidate_text_color: 0x111114
+    comment_text_color: 0x8a8f98
+    hilited_back_color: 0x1a3a7cd8
+    hilited_candidate_back_color: 0x0d000000
+    hilited_candidate_text_color: 0x111114
+    hilited_comment_text_color: 0x8a8f98
+    hilited_key_back_color: 0xeceef2
+    hilited_key_symbol_color: 0x8a919b
+    hilited_key_text_color: 0x111114
+    hilited_off_key_back_color: 0xd8dce2
+    hilited_off_key_text_color: 0x2c3138
+    hilited_on_key_back_color: 0x3a7cd8
+    hilited_on_key_text_color: 0xffffff
+    hilited_text_color: 0x3a7cd8
+    key_back_color: 0xffffff
+    key_border_color: 0xecf1f7
+    key_symbol_color: 0x8a919b
+    key_text_color: 0x111114
+    keyboard_back_color: 0xf5f6fa
+    keyboard_background: 0xf5f6fa
+    root_background: 0xf5f6fa
+    label_color: 0x8a8f98
+    liquid_keyboard_background: 0xffffff
+    off_key_back_color: 0xdde1ea
+    off_key_border_color: 0x00dde1ea
+    off_key_symbol_color: 0x6f757e
+    off_key_text_color: 0x2c3138
+    on_key_back_color: 0x1a3a7cd8
+    on_key_text_color: 0x3a7cd8
+    preview_back_color: 0xffffff
+    preview_text_color: 0x111114
+    shadow_color: 0x000000
+    text_back_color: 0xe6ffffff
+    text_color: 0x111114
+    preedit_border_color: 0x24233044
+    accent_color: 0x3a7cd8
+    accent_ink_color: 0xffffff
+    accent_line_color: 0x523a7cd8
+    first_candidate_text_color: 0x3a7cd8
+    toolbar_icon_color: 0x7d838c
+    toolbar_button_active_color: 0x0d000000
+    toolbar_button_normal_color: 0x00000000
+    side_key_back_color: 0xdde1ea
+    side_key_text_color: 0x2c3138
+    side_key_symbol_color: 0x6f757e
+    mode_key_back_color: 0x1a3a7cd8
+    symbol_key_back_color: 0xf2f3f5
+    sheet_tab_back_color: 0xf2f3f5
+    inactive_key_back_color: 0xe2e2ea
+    inactive_key_text_color: 0xb3b8c0
+    inactive_key_symbol_color: 0xb3b8c0
+    empty_key_back_color: 0xe2e2ea
+    empty_key_text_color: 0xc3c7ce
+    key_pressed_back_color: 0xd8dce2
+    cand_side_color: 0x8a8f98
+    cross_back_color: 0xffffff
+    cross_text_color: 0x111114
+    cross_sub_color: 0x8a919b
+    cross_dir_color: 0x6b000000
+    cross_empty_back_color: 0xe2e2ea
+    cross_empty_text_color: 0xc3c7ce
+    cross_invalid_back_color: 0xf2c9c3
+    cross_invalid_text_color: 0x8a2f24
 
   aqua:
     name: 碧水／Aqua
@@ -914,6 +1081,12 @@ preset_keys:
   DeleteCandidate: {label: 刪詞, send: Control+Delete}
   # rime狀態
   Mode_switch: {toggle: ascii_mode, send: SWITCH_CHARSET, states: [ 中文, 西文 ]}
+  Yunjing_mode: {label: "ic@web", send: FUNCTION, command: yunjing_mode}
+  Yunjing_clear: {label: "ic@delete", send: FUNCTION, command: yunjing_clear}
+  Yunjing_symbols: {label: "ic@symbol", send: FUNCTION, command: yunjing_sheet, option: "symbols"}
+  Yunjing_numbers: {label: "123", send: FUNCTION, command: yunjing_sheet, option: "numbers"}
+  Yunjing_emoji: {label: "ic@emoticon", send: FUNCTION, command: yunjing_sheet, option: "emoji"}
+  Yunjing_help: {label: "ic@menu", send: FUNCTION, command: yunjing_sheet, option: "help"}
   Zenkaku_Hankaku: {toggle: full_shape, send: SWITCH_CHARSET, states: [ 半角, 全角 ]}
   Henkan: {toggle: simplification, send: SWITCH_CHARSET, states: [ 漢字, 汉字 ]}
   Charset_switch: {toggle: extended_charset, send: SWITCH_CHARSET, states: [ 常用, 增廣 ]}

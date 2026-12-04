@@ -44,6 +44,7 @@ data class TextKeyboard(
     val flick: Boolean = false,
     val preeditIpa: List<Map<String, String>> = emptyList(),
     val preeditPinyin: Map<String, String> = emptyMap(),
+    val preeditPinyinParts: List<Map<String, String>> = emptyList(),
 ) {
     enum class LabelTransform {
         NONE,
@@ -82,6 +83,11 @@ data class TextKeyboard(
         val right: String = "",
         val up: String = "",
         val down: String = "",
+        val centerSub: String = "",
+        val leftSub: String = "",
+        val rightSub: String = "",
+        val upSub: String = "",
+        val downSub: String = "",
     )
 
     @Serializable
@@ -90,6 +96,8 @@ data class TextKeyboard(
         val height: Float = 0f,
         val roundCorner: Float = -1f,
         val keyBorder: Int = -1,
+        /** Continuous side column id; keys sharing it are drawn in one rounded container. */
+        val columnStrip: String = "",
         val label: String = "",
         val labelSymbol: String = "",
         val hint: String = "",
@@ -113,6 +121,10 @@ data class TextKeyboard(
         val hilitedKeyBackColor: String = "",
         val hilitedKeyBorderColor: String = "",
         val hilitedKeySymbolColor: String = "",
+        val composingKeyTextColor: String = "",
+        val composingKeyBackColor: String = "",
+        val composingKeyBorderColor: String = "",
+        val composingKeySymbolColor: String = "",
         @Serializable(with = LenientStringListSerializer::class)
         val popup: List<String> = emptyList(),
         // behaviors

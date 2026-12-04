@@ -75,6 +75,7 @@ class Key(
     private val labelSymbol = keyDef?.labelSymbol ?: ""
     val hint: String = keyDef?.hint ?: ""
     val flickLabels: TextKeyboard.FlickLabels? = keyDef?.flickLabels
+    val columnStrip: String = keyDef?.columnStrip ?: ""
     val popup = keyDef?.popup ?: emptyList()
 
     val keyTextSize: Float = keyDef?.keyTextSize ?: 0f
@@ -169,6 +170,22 @@ class Key(
     private val hlKeySymbolColor by schemeColor { getColor({ hilitedKeySymbolColor }, "hilited_key_symbol_color") }
     private val hlOffKeySymbolColor by schemeColor { getColor("hilited_off_key_symbol_color", hlKeySymbolColor) }
     private val hlOnKeySymbolColor by schemeColor { getColor("hilited_on_key_symbol_color", hlKeySymbolColor) }
+
+    // A key with a COMPOSING action may restyle itself while Rime composes,
+    // so its static colors can describe the idle state only.
+    private val isComposingKey: Boolean
+        get() = keyDef != null && keyActions.containsKey(KeyBehavior.COMPOSING) &&
+            rime.run { statusCached }.isComposing
+
+    private val composingKeyBackground by schemeColor {
+        keyDef?.composingKeyBackColor?.takeIf { it.isNotEmpty() }?.let { ColorManager.getDrawable(it, width, height) }
+    }
+    private val composingKeyTextColor by schemeColor {
+        keyDef?.composingKeyTextColor?.takeIf { it.isNotEmpty() }?.let { getColor(it, keyTextColor) }
+    }
+    private val composingKeySymbolColor by schemeColor {
+        keyDef?.composingKeySymbolColor?.takeIf { it.isNotEmpty() }?.let { getColor(it, keySymbolColor) }
+    }
 
     init {
         if (keyDef != null) {
@@ -319,19 +336,24 @@ class Key(
             }
         }
 
-    fun getBackgroundDrawable(): Drawable? = when (appearanceType) {
-        2 -> if (isPressed) hlOnKeyBackground else onKeyBackground
-
-        1 -> {
-            if (isPressed) {
-                hlOffKeyBackground
-            } else {
-                keyDef?.keyBackColor.takeIf { !it.isNullOrEmpty() }?.let { keyBackground }
-                    ?: offKeyBackground
-            }
+    fun getBackgroundDrawable(): Drawable? {
+        if (isComposingKey) {
+            composingKeyBackground?.let { return if (isPressed) hlKeyBackground else it }
         }
+        return when (appearanceType) {
+            2 -> if (isPressed) hlOnKeyBackground else onKeyBackground
 
-        else -> if (isPressed) hlKeyBackground else keyBackground
+            1 -> {
+                if (isPressed) {
+                    hlOffKeyBackground
+                } else {
+                    keyDef?.keyBackColor.takeIf { !it.isNullOrEmpty() }?.let { keyBackground }
+                        ?: offKeyBackground
+                }
+            }
+
+            else -> if (isPressed) hlKeyBackground else keyBackground
+        }
     }
 
     fun getBorderColor(): Int = when (appearanceType) {
@@ -340,16 +362,26 @@ class Key(
         else -> if (isPressed) hlKeyBorderColor else keyBorderColor
     }
 
-    fun getTextColor(): Int = when (appearanceType) {
-        2 -> if (isPressed) hlOnKeyTextColor else onKeyTextColor
-        1 -> if (isPressed) hlOffKeyTextColor else getColor(keyDef?.keyTextColor ?: "", offKeyTextColor)
-        else -> if (isPressed) hlKeyTextColor else keyTextColor
+    fun getTextColor(): Int {
+        if (isComposingKey) {
+            composingKeyTextColor?.let { return if (isPressed) hlKeyTextColor else it }
+        }
+        return when (appearanceType) {
+            2 -> if (isPressed) hlOnKeyTextColor else onKeyTextColor
+            1 -> if (isPressed) hlOffKeyTextColor else getColor(keyDef?.keyTextColor ?: "", offKeyTextColor)
+            else -> if (isPressed) hlKeyTextColor else keyTextColor
+        }
     }
 
-    fun getSymbolColor(): Int = when (appearanceType) {
-        2 -> if (isPressed) hlOnKeySymbolColor else onKeySymbolColor
-        1 -> if (isPressed) hlOffKeySymbolColor else getColor(keyDef?.keySymbolColor ?: "", offKeySymbolColor)
-        else -> if (isPressed) hlKeySymbolColor else keySymbolColor
+    fun getSymbolColor(): Int {
+        if (isComposingKey) {
+            composingKeySymbolColor?.let { return if (isPressed) hlKeySymbolColor else it }
+        }
+        return when (appearanceType) {
+            2 -> if (isPressed) hlOnKeySymbolColor else onKeySymbolColor
+            1 -> if (isPressed) hlOffKeySymbolColor else getColor(keyDef?.keySymbolColor ?: "", offKeySymbolColor)
+            else -> if (isPressed) hlKeySymbolColor else keySymbolColor
+        }
     }
 }
 

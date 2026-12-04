@@ -17,13 +17,24 @@ import java.io.File
 class ThemeFonts(private val theme: Theme) {
     private val style = theme.style
 
+    private companion object {
+        val SYSTEM_FAMILIES = mapOf(
+            "serif" to "serif",
+            "sans-serif" to "sans-serif",
+            "monospace" to "monospace",
+        )
+    }
+
     private data class FileState(
         val path: String,
         val lastModified: Long,
         val size: Long,
     )
 
-    private data class TypefaceKey(val files: List<FileState>)
+    private data class TypefaceKey(
+        val files: List<FileState>,
+        val family: String? = null,
+    )
 
     private val fontDir get() = File(DataManager.userDataDir, "fonts")
 
@@ -64,10 +75,15 @@ class ThemeFonts(private val theme: Theme) {
 
     private fun resolveKey(fonts: List<String>): TypefaceKey {
         val existing = makeFileStateList(fonts)
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            TypefaceKey(existing)
+        val family = if (existing.isEmpty()) {
+            fonts.firstOrNull { it in SYSTEM_FAMILIES }?.let(SYSTEM_FAMILIES::get)
         } else {
-            TypefaceKey(existing.take(1))
+            null
+        }
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            TypefaceKey(existing, family)
+        } else {
+            TypefaceKey(existing.take(1), family)
         }
     }
 
@@ -76,7 +92,10 @@ class ThemeFonts(private val theme: Theme) {
         return typefaceCache.getOrPut(key) {
             Timber.d("getTypeface: key=$key")
             if (key.files.isEmpty()) {
-                Typeface.DEFAULT
+                // Themes may name a system family instead of shipping a font
+                // file; "serif" gives the prototype's Song-style key labels
+                // and IPA shapes without bundling a CJK font.
+                key.family?.let { Typeface.create(it, Typeface.NORMAL) } ?: Typeface.DEFAULT
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val bulk = makeFileStateList(style.latinFont.toList() + fonts + style.hanbFont.toList())
                 val fontFamilies = bulk.map { getFontFamily(it) }

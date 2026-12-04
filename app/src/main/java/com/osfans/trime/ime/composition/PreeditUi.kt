@@ -8,6 +8,7 @@ package com.osfans.trime.ime.composition
 import android.content.Context
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.widget.LinearLayout
@@ -39,6 +40,7 @@ open class PreeditUi(
             setTextColor(textColor)
             textSize = theme.preedit.foreground.fontSize
             typeface = theme.fonts.text
+            gravity = Gravity.CENTER_VERTICAL
             setupPreeditView?.invoke(this)
             onMoveCursor = this@PreeditUi.onMoveCursor
         }

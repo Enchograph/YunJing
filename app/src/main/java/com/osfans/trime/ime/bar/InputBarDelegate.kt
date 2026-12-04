@@ -8,7 +8,6 @@ package com.osfans.trime.ime.bar
 import android.os.Build
 import android.util.Size
 import android.view.ContextThemeWrapper
-import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InlineSuggestion
@@ -22,6 +21,7 @@ import androidx.lifecycle.lifecycleScope
 import com.osfans.trime.R
 import com.osfans.trime.core.Candidates
 import com.osfans.trime.core.RimeMessage
+import com.osfans.trime.core.SchemaItem
 import com.osfans.trime.daemon.RimeConnection
 import com.osfans.trime.daemon.launchOnReady
 import com.osfans.trime.data.clip.ClipboardEntity
@@ -146,8 +146,15 @@ class InputBarDelegate(override val di: DI) :
             }
         }.apply {
             hideKeyboardButton.apply {
+                contentDescription = "收起键盘"
                 setOnClickListener { service.requestHideSelf(0) }
                 onSwipe = swipeDownHideKeyboardCallback
+                // The prototype's toolbar has six buttons and no floating
+                // toggle; keep the feature reachable with a long press.
+                setOnLongClickListener {
+                    service.requestFloatingMode(!service.isFloatingKeyboardActive)
+                    true
+                }
             }
             floatingToggleButton.apply {
                 contentDescription = context.getString(R.string.floating_keyboard_float)
@@ -182,12 +189,29 @@ class InputBarDelegate(override val di: DI) :
     }
 
     private val candidateUi by lazy {
-        CandidateUi(context, scope, candidate.view).apply {
-            unrollButton.apply {
-                onSwipe = swipeDownHideKeyboardCallback
-            }
+        CandidateUi(
+            context,
+            scope,
+            candidate.view,
+            onCommitFirst = {
+                rime.launchOnReady { api ->
+                    service.lifecycleScope.launch {
+                        api.selectCandidate(0, global = true)
+                    }
+                }
+            },
+            onModeSwitch = {
+                commonKeyboardActionListener.listener.onAction(theme.resolveAction("Yunjing_mode"))
+            },
+            onMore = {
+                navigator.open(InputRoute.Candidates)
+            },
+        ).apply {
+            setModeLabel(modeLabelFor(rime.run { statusCached }.schemaId))
         }
     }
+
+    private fun modeLabelFor(schemaId: String): String = if (schemaId == "yunjing_mc") "古" else "现"
 
     private val tabUi by lazy {
         TabUi(context, scope)
@@ -197,20 +221,6 @@ class InputBarDelegate(override val di: DI) :
         InputBarStateMachine.new {
             switchUiByState(it)
         }
-
-    private fun initUnrollButton() {
-        candidateUi.unrollButton.setOnClickListener {
-            navigator.open(InputRoute.Candidates)
-        }
-        candidateUi.unrollButton.setIcon(R.drawable.ic_baseline_expand_more_24)
-    }
-
-    init {
-        initUnrollButton()
-        candidate.onCanExpandChanged = { enabled ->
-            candidateUi.unrollButton.visibility = if (enabled) View.VISIBLE else View.INVISIBLE
-        }
-    }
 
     override fun onCandidateListUpdate(data: Candidates.Bulk) {
         barStateMachine.push(
@@ -272,6 +282,10 @@ class InputBarDelegate(override val di: DI) :
 
     override fun onStartInput(info: EditorInfo) {
         evalAlwaysUiState()
+    }
+
+    override fun onRimeSchemaUpdated(schema: SchemaItem) {
+        candidateUi.setModeLabel(modeLabelFor(schema.id))
     }
 
     /**

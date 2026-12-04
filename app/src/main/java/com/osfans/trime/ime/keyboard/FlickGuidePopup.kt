@@ -6,7 +6,6 @@
 package com.osfans.trime.ime.keyboard
 
 import android.content.Context
-import android.graphics.Color
 import android.os.Build
 import android.view.Gravity
 import android.view.View
@@ -15,7 +14,7 @@ import android.widget.PopupWindow
 import com.osfans.trime.data.theme.model.TextKeyboard
 
 /**
- * Anchors the cross flick guide above the pressed key. The popup is
+ * Anchors the cross flick guide on the pressed key. The popup is
  * non-touchable so the pointer keeps reaching the underlying key view.
  */
 class FlickGuidePopup(
@@ -40,7 +39,12 @@ class FlickGuidePopup(
 
     private var shown = false
 
-    fun show(key: Key, labels: TextKeyboard.FlickLabels) {
+    fun show(
+        key: Key,
+        labels: TextKeyboard.FlickLabels,
+        cellWidth: Float,
+        cellHeight: Float,
+    ) {
         if (labels.center.isEmpty() &&
             labels.up.isEmpty() &&
             labels.down.isEmpty() &&
@@ -50,6 +54,7 @@ class FlickGuidePopup(
             return
         }
 
+        guide.setCellSize(cellWidth, cellHeight)
         guide.setLabels(labels)
         guide.setSelectedDirection(KeyBehavior.CLICK)
         guide.measure(
@@ -61,15 +66,14 @@ class FlickGuidePopup(
         val height = guide.measuredHeight
         val location = IntArray(2)
         anchor.getLocationOnScreen(location)
-        val keyCenterX = location[0] + key.x + (key.width + key.extraWidthLeft + key.extraWidthRight) / 2
-        val keyTop = location[1] + key.y
-        val margin = (8 * density).toInt()
+        val keyCenterX = location[0] + key.x + key.width / 2
+        val keyCenterY = location[1] + key.y + key.height / 2
         var x = keyCenterX - width / 2
-        var y = keyTop - height - margin
+        var y = keyCenterY - height / 2
 
         val metrics = anchor.resources.displayMetrics
         x = x.coerceIn(0, (metrics.widthPixels - width).coerceAtLeast(0))
-        y = y.coerceAtLeast(0)
+        y = y.coerceIn(0, (metrics.heightPixels - height).coerceAtLeast(0))
 
         popup.width = width
         popup.height = height

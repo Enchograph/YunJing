@@ -8,15 +8,18 @@ package com.osfans.trime.ime.keyboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Build
 import android.widget.FrameLayout
 import androidx.core.view.children
 import com.osfans.trime.data.prefs.AppPrefs
+import com.osfans.trime.data.theme.ColorManager
 import com.osfans.trime.data.theme.Theme
 import com.osfans.trime.ime.broadcast.EnterKeyDisplayDelegate
 import com.osfans.trime.ime.core.TrimeInputMethodService
 import com.osfans.trime.ime.popup.PopupDelegate
+import splitties.dimensions.dp
 
 // TODO: move layout calculation responsibilities from Keyboard to KeyboardView using ConstraintLayout
 @SuppressLint("ViewConstructor")
@@ -35,7 +38,14 @@ class KeyboardView(
     private val flickGuidePopup by lazy { FlickGuidePopup(this, context) }
 
     fun showFlickGuide(key: Key) {
-        key.flickLabels?.let { flickGuidePopup.show(key, it) }
+        key.flickLabels?.let {
+            flickGuidePopup.show(
+                key,
+                it,
+                (key.width - keyboard.horizontalGap).coerceAtLeast(1).toFloat(),
+                (key.height - keyboard.verticalGap).coerceAtLeast(1).toFloat(),
+            )
+        }
     }
 
     fun updateFlickGuide(direction: KeyBehavior) {
@@ -141,8 +151,39 @@ class KeyboardView(
         setMeasuredDimension(measuredWidth, fullHeight)
     }
 
+    private val stripPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        drawColumnStrips(canvas)
+    }
+
+    /**
+     * Draws each continuous side column (the tall punctuation strip) as one
+     * rounded container behind its keys. The keys themselves skip their own
+     * background, so the gaps between rows do not cut the column apart.
+     */
+    private fun drawColumnStrips(canvas: Canvas) {
+        if (!keyboard.isFlick) return
+        val strips = keys.filter { it.columnStrip.isNotEmpty() }.groupBy { it.columnStrip }
+        if (strips.isEmpty()) return
+
+        stripPaint.color = runCatching { ColorManager.getColor("side_key_back_color") }
+            .recoverCatching { ColorManager.getColor("key_back_color") }
+            .getOrDefault(0xFF242527.toInt())
+        val radius = dp(keyboard.roundCorner)
+        val hInset = keyboard.horizontalGap / 2f
+        val vInset = keyboard.verticalGap / 2f
+
+        for (group in strips.values) {
+            val left = group.minOf { it.x } + hInset
+            val right = group.maxOf { it.x + it.width } - hInset
+            val top = group.minOf { it.y } + vInset
+            val bottom = group.maxOf { it.y + it.height } - vInset
+            canvas.drawRoundRect(left, top, right, bottom, radius, radius, stripPaint)
+        }
     }
 
     fun invalidateAllKeys() {

@@ -28,4 +28,7 @@ sealed interface InputRoute {
     data object Switches : InputRoute
 
     data object Candidates : InputRoute
+
+    /** 符号 / 数字 / 表情抽屉，替代原型中的网页底部面板。 */
+    data class Sheet(val tab: String = "symbols") : InputRoute
 }

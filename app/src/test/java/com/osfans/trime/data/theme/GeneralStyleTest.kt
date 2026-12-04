@@ -32,33 +32,33 @@ class GeneralStyleTest :
                 Then("plain scalar values from the file are preserved") {
                     style shouldNotBe null
                     style.autoCaps shouldBe false
-                    style.candidatePadding shouldBe 5
+                    style.candidatePadding shouldBe 10
                     style.candidateSpacing shouldBe 0f
-                    style.candidateTextSize shouldBe 22f
-                    style.candidateTextVerticalBias shouldBe 1f
-                    style.candidateViewHeight shouldBe 28
-                    style.commentHeight shouldBe 12
+                    style.candidateTextSize shouldBe 19f
+                    style.candidateTextVerticalBias shouldBe 0.5f
+                    style.candidateViewHeight shouldBe 48
+                    style.commentHeight shouldBe 0
                     style.commentPosition shouldBe GeneralStyle.CommentPosition.RIGHT
-                    style.commentTextSize shouldBe 10f
-                    style.horizontalGap shouldBe 1
-                    style.keyHeight shouldBe 44
-                    style.keyLongTextSize shouldBe 14f
-                    style.keyTextSize shouldBe 22f
+                    style.commentTextSize shouldBe 9f
+                    style.horizontalGap shouldBe 5
+                    style.keyHeight shouldBe 55
+                    style.keyLongTextSize shouldBe 15f
+                    style.keyTextSize shouldBe 18f
                     style.keyWidth shouldBe 10f
-                    style.labelTextSize shouldBe 22f
-                    style.keyboardHeight shouldBe 250
-                    style.keyboardHeightLand shouldBe 200
+                    style.labelTextSize shouldBe 18f
+                    style.keyboardHeight shouldBe 279
+                    style.keyboardHeightLand shouldBe 259
                     style.keyboardPaddingRight shouldBe 40
-                    style.keyboardPaddingLand shouldBe 40
+                    style.keyboardPaddingLand shouldBe 16
                 }
 
                 Then("fonts declared as a single scalar decode to a single element") {
-                    style.candidateFont shouldBe MaybeStringList.Scalar("han.ttf")
-                    style.keyFont shouldBe MaybeStringList.Scalar("symbol.ttf")
+                    style.candidateFont shouldBe MaybeStringList.Scalar("serif")
+                    style.keyFont shouldBe MaybeStringList.Scalar("serif")
                 }
 
                 Then("theme header is decoded") {
-                    theme.name shouldBe "預設"
+                    theme.name shouldBe "韵镜"
                 }
             }
         }

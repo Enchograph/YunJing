@@ -174,10 +174,10 @@ class ColorTableTest :
                 }
             }
         }
-        Given("candidate_border_color, which UI code requests but the built-in themes never define") {
-            When("a built-in theme is resolved") {
+        Given("candidate_border_color, which UI code requests but some schemes never define") {
+            When("a scheme without the key is resolved") {
                 val theme = ThemeTestSupport.decodeBuiltinTheme("trime.yaml")
-                val colors = theme.presetColorSchemes.values.first()
+                val colors = theme.presetColorSchemes.getValue("aqua")
                 val table = ColorTable.resolve(colors, theme.fallbackColors, parseHex)
                 Then("the key is reported unresolved and resolves to None") {
                     table.unresolvedKeys shouldContain ColorKey.CANDIDATE_BORDER_COLOR

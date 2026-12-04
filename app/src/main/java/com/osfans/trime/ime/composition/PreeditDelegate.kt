@@ -5,10 +5,15 @@
 
 package com.osfans.trime.ime.composition
 
-import android.graphics.drawable.GradientDrawable
+import android.graphics.Canvas
+import android.graphics.ColorFilter
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PixelFormat
+import android.graphics.drawable.Drawable
 import android.view.ContextThemeWrapper
 import android.view.View
-import android.view.ViewOutlineProvider
+import androidx.annotation.ColorInt
 import com.osfans.trime.core.CompositionProto
 import com.osfans.trime.daemon.RimeConnection
 import com.osfans.trime.daemon.launchOnReady
@@ -22,6 +27,7 @@ import org.kodein.di.DIAware
 import org.kodein.di.instance
 import splitties.dimensions.dp
 import splitties.views.horizontalPadding
+import splitties.views.verticalPadding
 
 class PreeditDelegate(override val di: DI) :
     DIAware,
@@ -36,20 +42,18 @@ class PreeditDelegate(override val di: DI) :
 
     /** Applies the text-background styling; re-applied on scheme refreshes. */
     private fun setupPreeditBackground(view: View) {
-        val startRadius = view.dp(theme.preedit.topStartRadius)
-        val endRadius = view.dp(theme.preedit.topEndRadius)
-        val radii = if (view.layoutDirection == View.LAYOUT_DIRECTION_LTR) {
-            floatArrayOf(startRadius, startRadius, endRadius, endRadius, 0f, 0f, 0f, 0f)
-        } else {
-            floatArrayOf(endRadius, endRadius, startRadius, startRadius, 0f, 0f, 0f, 0f)
-        }
-        view.background = GradientDrawable().apply {
-            setColor(scope.colors.textBackColor)
-            shape = GradientDrawable.RECTANGLE
-            cornerRadii = radii
-        }
-        view.clipToOutline = true
-        view.outlineProvider = ViewOutlineProvider.BACKGROUND
+        val borderColor = theme.preedit.borderColor
+            .takeIf { it.isNotEmpty() }
+            ?.let { runCatching { scope.color(it) }.getOrNull() }
+            ?: scope.colors.borderColor
+        view.background = PreeditBackgroundDrawable(
+            fillColor = scope.colors.textBackColor,
+            borderColor = borderColor,
+            borderPx = view.dp(theme.preedit.border),
+            startRadius = view.dp(theme.preedit.topStartRadius),
+            endRadius = view.dp(theme.preedit.topEndRadius),
+            ltr = view.layoutDirection != View.LAYOUT_DIRECTION_RTL,
+        )
     }
 
     val ui =
@@ -59,12 +63,81 @@ class PreeditDelegate(override val di: DI) :
             setupPreeditView = {
                 setupPreeditBackground(this)
                 horizontalPadding = dp(theme.preedit.horizontalPadding)
+                verticalPadding = dp(theme.preedit.verticalPadding)
+                minimumHeight = dp(theme.preedit.height)
             },
             onMoveCursor = { pos -> rime.launchOnReady { it.moveCursorPos(pos) } },
         ).apply {
             root.alpha = theme.preedit.alpha
             root.visibility = View.INVISIBLE
         }
+
+    /**
+     * Fill with the top corners rounded and a top + trailing edge line,
+     * matching the web prototype's floating preedit chip.
+     */
+    private class PreeditBackgroundDrawable(
+        @ColorInt private val fillColor: Int,
+        @ColorInt private val borderColor: Int,
+        private val borderPx: Int,
+        private val startRadius: Float,
+        private val endRadius: Float,
+        private val ltr: Boolean,
+    ) : Drawable() {
+        private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = fillColor
+        }
+        private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = borderColor
+        }
+        private val path = Path()
+
+        override fun draw(canvas: Canvas) {
+            val b = bounds
+            val w = b.width().toFloat()
+            val h = b.height().toFloat()
+            val leftRadius = if (ltr) startRadius else endRadius
+            val rightRadius = if (ltr) endRadius else startRadius
+
+            path.reset()
+            path.moveTo(0f, h)
+            path.lineTo(0f, leftRadius)
+            path.quadTo(0f, 0f, leftRadius, 0f)
+            path.lineTo(w - rightRadius, 0f)
+            path.quadTo(w, 0f, w, rightRadius)
+            path.lineTo(w, h)
+            path.close()
+
+            canvas.save()
+            canvas.translate(b.left.toFloat(), b.top.toFloat())
+            canvas.drawPath(path, fillPaint)
+            if (borderPx > 0) {
+                val edge = borderPx.toFloat()
+                canvas.drawRect(0f, 0f, w, edge, borderPaint)
+                if (ltr) {
+                    canvas.drawRect(w - edge, 0f, w, h, borderPaint)
+                } else {
+                    canvas.drawRect(0f, 0f, edge, h, borderPaint)
+                }
+            }
+            canvas.restore()
+        }
+
+        override fun setAlpha(alpha: Int) {
+            fillPaint.alpha = alpha
+            borderPaint.alpha = alpha
+        }
+
+        override fun setColorFilter(colorFilter: ColorFilter?) {
+            fillPaint.colorFilter = colorFilter
+            borderPaint.colorFilter = colorFilter
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+    }
 
     /** Restyles the text and its background after a scheme switch. */
     fun refreshColors() {

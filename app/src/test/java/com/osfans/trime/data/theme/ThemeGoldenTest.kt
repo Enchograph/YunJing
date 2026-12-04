@@ -18,8 +18,9 @@ import io.kotest.matchers.shouldNotBe
  *
  * - tongwenfeng.trime.yaml: no librime DSL; decodes as-is, covering anchors/aliases
  *   (style values via `*hgap`/`*jpgd4`/...) and flow mappings (`preset_keys`/`keys`).
- * - trime.yaml: two `__include` entries (librime DSL), expanded by [ThemeDslExpander] before
- *   decoding: `letter` inherits /preset_keyboards/default, `scj6` is a copy of cangjie5.
+ * - trime.yaml: four `__include` entries (librime DSL), expanded by [ThemeDslExpander] before
+ *   decoding: `letter` inherits /preset_keyboards/default, `scj6` is a copy of cangjie5,
+ *   and the two 韵镜 keyboards come from `keyboards/`.
  */
 class ThemeGoldenTest :
     BehaviorSpec({
@@ -106,27 +107,29 @@ class ThemeGoldenTest :
 
             When("the whole file is decoded") {
                 Then("theme header and style scalars are preserved") {
-                    theme.name shouldBe "預設"
+                    theme.name shouldBe "韵镜"
                     val style = theme.style
-                    style.candidateTextSize shouldBe 22f
-                    style.keyHeight shouldBe 44
-                    style.horizontalGap shouldBe 1
+                    style.candidateTextSize shouldBe 19f
+                    style.keyHeight shouldBe 55
+                    style.horizontalGap shouldBe 5
                 }
 
                 Then("color schemes and preset keys are decoded") {
-                    theme.presetColorSchemes.size shouldBe 37
-                    theme.presetKeys.size shouldBe 106
+                    theme.presetColorSchemes.size shouldBe 38
+                    theme.presetKeys.size shouldBe 112
                     val brightnessDown = theme.presetKeys.getValue("BRIGHTNESS_DOWN")
                     brightnessDown.label shouldBe "亮度-"
                     brightnessDown.send shouldBe "BRIGHTNESS_DOWN"
                 }
 
-                Then("all 18 plain keyboards are decoded with their keys") {
-                    theme.presetKeyboards.size shouldBe 18
+                Then("all 20 plain keyboards are decoded with their keys") {
+                    theme.presetKeyboards.size shouldBe 20
                     theme.presetKeyboards shouldContainKey "default"
                     theme.presetKeyboards shouldContainKey "qwerty0"
                     theme.presetKeyboards shouldContainKey "cangjie5"
                     theme.presetKeyboards shouldContainKey "array30"
+                    theme.presetKeyboards shouldContainKey "yunjing_modern"
+                    theme.presetKeyboards shouldContainKey "yunjing_mc"
 
                     val default = theme.presetKeyboards.getValue("default")
                     default.name shouldBe "預設40鍵"
