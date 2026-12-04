@@ -157,20 +157,82 @@ class Keyboard(
     val preeditIpa: List<Map<String, String>> = selfConfig?.preeditIpa.orEmpty()
     val preeditPinyin: Map<String, String> = selfConfig?.preeditPinyin.orEmpty()
 
-    /** Joins each three-symbol group into one IPA or pinyin syllable. */
-    fun formatPreedit(code: String): String {
-        if (preeditPinyin.isNotEmpty()) {
-            return code.chunked(3).joinToString(" ") { preeditPinyin[it] ?: it }
-        }
-        if (preeditIpa.isEmpty()) return code
-        return code.chunked(3).joinToString(" ") { group ->
-            buildString {
-                group.forEachIndexed { index, symbol ->
-                    val face = preeditIpa.getOrNull(index)
-                    append(face?.get(symbol.toString()) ?: symbol.toString())
+    /**
+     * Formatted preedit plus the mapping needed to turn a tap in the display
+     * back into a caret position in Rime's raw input.
+     */
+    data class PreeditFormat(
+        val text: String,
+        val cursorPos: Int,
+        private val displayBoundaries: IntArray,
+        private val rawByteBoundaries: IntArray,
+    ) {
+        fun rawBytePosition(displayOffset: Int): Int {
+            if (displayBoundaries.isEmpty()) return 0
+            var best = 0
+            var bestDistance = Int.MAX_VALUE
+            displayBoundaries.forEachIndexed { index, boundary ->
+                val distance = abs(boundary - displayOffset)
+                if (distance < bestDistance) {
+                    bestDistance = distance
+                    best = index
                 }
             }
+            return rawByteBoundaries[best]
         }
+    }
+
+    /**
+     * Formats the raw Rime preedit into IPA or pinyin. The display keeps one
+     * caret marker at [cursorPos]; [PreeditFormat.rawBytePosition] maps taps
+     * inside the formatted text back to the raw code, including when the user
+     * moves the caret into the middle of a composition.
+     */
+    fun formatPreedit(raw: String, caretPos: Int): PreeditFormat? {
+        if (preeditPinyin.isEmpty() && preeditIpa.isEmpty()) return null
+        val markerIndex = raw.indexOf(PREEDIT_CARET)
+        val code = if (markerIndex >= 0) raw.removeRange(markerIndex, markerIndex + 1) else raw
+        if (code.isEmpty()) return null
+        val caretIndex = (if (markerIndex >= 0) markerIndex else caretPos).coerceIn(0, code.length)
+
+        val boundaries = IntArray(code.length + 1) { -1 }
+        val display = StringBuilder()
+        var done = 0
+        while (done < code.length) {
+            val group = code.substring(done, minOf(done + 3, code.length))
+            if (done > 0) display.append(' ')
+            if (boundaries[done] < 0) boundaries[done] = display.length
+            if (preeditPinyin.isNotEmpty()) {
+                val start = display.length
+                val token = preeditPinyin[group] ?: group
+                display.append(token)
+                group.indices.forEach { i ->
+                    boundaries[done + i + 1] = start + token.length * (i + 1) / group.length
+                }
+            } else {
+                group.forEachIndexed { i, symbol ->
+                    val face = preeditIpa.getOrNull(i)
+                    val piece = face?.get(symbol.toString()) ?: symbol.toString()
+                    display.append(piece)
+                    boundaries[done + i + 1] = display.length
+                }
+            }
+            done += group.length
+        }
+
+        val caretDisplay = boundaries[caretIndex].coerceAtLeast(0)
+        val text = buildString {
+            append(display, 0, caretDisplay)
+            append(PREEDIT_CARET)
+            append(display, caretDisplay, display.length)
+        }
+        val shifted = IntArray(boundaries.size) { i ->
+            boundaries[i] + if (boundaries[i] > caretDisplay) 1 else 0
+        }
+        val rawBytes = IntArray(boundaries.size) { i ->
+            code.substring(0, i).toByteArray(Charsets.UTF_8).size
+        }
+        return PreeditFormat(text, caretDisplay, shifted, rawBytes)
     }
 
     init {
@@ -577,6 +639,7 @@ class Keyboard(
         const val EDGE_RIGHT = 0x02
         const val EDGE_TOP = 0x04
         const val EDGE_BOTTOM = 0x08
+        private const val PREEDIT_CARET = '‸'
         private const val GRID_WIDTH = 10
         private const val GRID_HEIGHT = 5
         private const val GRID_SIZE = GRID_WIDTH * GRID_HEIGHT

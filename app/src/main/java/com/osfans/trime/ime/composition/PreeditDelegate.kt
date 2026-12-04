@@ -85,21 +85,23 @@ class PreeditDelegate(override val di: DI) :
     }
 
     override fun onCompositionUpdate(data: CompositionProto) {
-        val display =
+        val formatted =
             data.preedit?.let { raw ->
-                runCatching { KeyboardPage.currentKeyboard.formatPreedit(raw) }.getOrNull()
+                runCatching { KeyboardPage.currentKeyboard.formatPreedit(raw, data.cursorPos) }.getOrNull()
             }
         val shown =
-            if (display != null && display != data.preedit) {
+            if (formatted != null) {
                 data.copy(
-                    preedit = display,
-                    cursorPos = display.length,
+                    preedit = formatted.text,
+                    cursorPos = formatted.cursorPos,
                     selStart = 0,
-                    selEnd = display.length,
+                    selEnd = formatted.text.length,
                 )
             } else {
                 data
             }
+        ui.preedit.cursorPositionMapper =
+            formatted?.let { format -> { offset: Int -> format.rawBytePosition(offset) } }
         ui.update(shown)
         ui.root.visibility = if (ui.visible) View.VISIBLE else View.INVISIBLE
         if (data.length > 0) {

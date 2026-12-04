@@ -518,7 +518,7 @@ class KeyboardPage(di: DI) :
         if (!keyboard.hasFaces || keyboard.faceSwitchMode != TextKeyboard.FaceSwitch.INPUT_LENGTH) {
             return
         }
-        val face = data.length % keyboard.faceCount
+        val face = data.cursorPos % keyboard.faceCount
         if (keyboard.selectFace(face)) {
             currentKeyboardView?.let {
                 it.rebuildKeyViews()

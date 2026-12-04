@@ -20,6 +20,9 @@ constructor(
     attributeSet: AttributeSet? = null,
 ) : TextView(context, attributeSet) {
     var onMoveCursor: ((Int) -> Unit)? = null
+
+    /** Maps a character offset in the displayed text to a raw input byte offset. */
+    var cursorPositionMapper: ((Int) -> Int)? = null
     private var lastTapOffset = -1
     private var newCursorPos = -1
 
@@ -35,8 +38,8 @@ constructor(
                     0,
                     textString.length,
                 )
-                val bytes = textString.substring(0, lastTapOffset).toByteArray()
-                newCursorPos = bytes.size
+                newCursorPos = cursorPositionMapper?.invoke(lastTapOffset)
+                    ?: textString.substring(0, lastTapOffset).toByteArray().size
                 return true
             }
 

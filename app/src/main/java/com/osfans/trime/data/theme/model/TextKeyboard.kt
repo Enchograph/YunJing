@@ -63,7 +63,8 @@ data class TextKeyboard(
     /**
      * How the active face follows the composition. [mode] is a string so
      * themes can opt into future rules without a model change; [INPUT_LENGTH]
-     * selects `composition.length % faceCount`.
+     * selects `composition.cursorPos % faceCount`, so moving the caret inside
+     * the composition also selects the face for the next insertion.
      */
     @Serializable
     data class FaceSwitch(
