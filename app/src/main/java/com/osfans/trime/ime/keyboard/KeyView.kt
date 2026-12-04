@@ -74,8 +74,9 @@ class KeyView(
     init {
         setWillNotDraw(false)
         isRepeatable = key.click?.isRepeatable ?: false
-        isSlideCursor = key.click?.isSlideCursor ?: false
-        isSlideDelete = key.click?.isSlideDelete ?: false
+        isFlick = keyboard.isFlick
+        isSlideCursor = !keyboard.isFlick && (key.click?.isSlideCursor ?: false)
+        isSlideDelete = !keyboard.isFlick && (key.click?.isSlideDelete ?: false)
         hasLongPress = key.hasAction(KeyBehavior.LONG_CLICK)
         hasDouble = key.hasAction(KeyBehavior.DOUBLE_CLICK)
         hasLazyDouble = key.hasAction(KeyBehavior.LAZY_DOUBLE_CLICK)
@@ -85,10 +86,15 @@ class KeyView(
             if (keyboard.firstPressedKeyIndex == -1) keyboard.firstPressedKeyIndex = id
             setPressedState(true)
             key.getCode(KeyBehavior.CLICK).let { keyboardActionListener.onPress(it) }
-            showPopupPreview()
+            if (keyboard.isFlick) {
+                keyboardView.showFlickGuide(key)
+            } else {
+                showPopupPreview()
+            }
         }
 
         onRelease = { behavior, isFromLongPress ->
+            if (keyboard.isFlick) keyboardView.hideFlickGuide()
             if (isFromLongPress) {
                 if (hasPopup) {
                     val triggerAction = PopupAction.TriggerAction(id)
@@ -112,7 +118,7 @@ class KeyView(
                     KeyBehavior.DOUBLE_CLICK, KeyBehavior.LAZY_DOUBLE_CLICK,
                     KeyBehavior.SWIPE_UP, KeyBehavior.SWIPE_DOWN, KeyBehavior.SWIPE_LEFT, KeyBehavior.SWIPE_RIGHT,
                     ->
-                        key.getAction(behavior)?.let { processKeyAction(it, behavior) }
+                        resolveAction(behavior)?.let { processKeyAction(it, behavior) }
 
                     else -> {}
                 }
@@ -125,7 +131,11 @@ class KeyView(
 
         onSwipe = { direction ->
             setPressedState(true)
-            showPopupPreview(direction)
+            if (keyboard.isFlick) {
+                keyboardView.updateFlickGuide(direction)
+            } else if (direction != KeyBehavior.CLICK) {
+                showPopupPreview(direction)
+            }
         }
 
         onSlide = { delta, _, _ ->
@@ -155,6 +165,7 @@ class KeyView(
         }
 
         onLongClick = {
+            if (keyboard.isFlick) keyboardView.hideFlickGuide()
             if (key.popup.isNotEmpty()) {
                 dismissPopupPreview()
                 showPopupKeyboard()
@@ -176,7 +187,20 @@ class KeyView(
         onCancel = {
             deletedTextBuffer.clear()
             setPressedState(false)
+            if (keyboard.isFlick) keyboardView.hideFlickGuide()
             dismissPopupPreview()
+        }
+    }
+
+    private fun resolveAction(behavior: KeyBehavior): KeyAction? {
+        val directionalSwipe = behavior == KeyBehavior.SWIPE_UP ||
+            behavior == KeyBehavior.SWIPE_DOWN ||
+            behavior == KeyBehavior.SWIPE_LEFT ||
+            behavior == KeyBehavior.SWIPE_RIGHT
+        return if (keyboard.isFlick && directionalSwipe) {
+            key.keyActions[behavior]
+        } else {
+            key.getAction(behavior)
         }
     }
 

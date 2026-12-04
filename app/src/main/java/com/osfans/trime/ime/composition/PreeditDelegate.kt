@@ -16,6 +16,7 @@ import com.osfans.trime.data.theme.Theme
 import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.ime.broadcast.InputBroadcastReceiver
 import com.osfans.trime.ime.core.TouchEventReceiverWindow
+import com.osfans.trime.ime.keyboard.KeyboardPage
 import org.kodein.di.DI
 import org.kodein.di.DIAware
 import org.kodein.di.instance
@@ -84,7 +85,22 @@ class PreeditDelegate(override val di: DI) :
     }
 
     override fun onCompositionUpdate(data: CompositionProto) {
-        ui.update(data)
+        val display =
+            data.preedit?.let { raw ->
+                runCatching { KeyboardPage.currentKeyboard.formatPreedit(raw) }.getOrNull()
+            }
+        val shown =
+            if (display != null && display != data.preedit) {
+                data.copy(
+                    preedit = display,
+                    cursorPos = display.length,
+                    selStart = 0,
+                    selEnd = display.length,
+                )
+            } else {
+                data
+            }
+        ui.update(shown)
         ui.root.visibility = if (ui.visible) View.VISIBLE else View.INVISIBLE
         if (data.length > 0) {
             touchEventReceiverWindow.show()

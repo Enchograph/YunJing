@@ -152,6 +152,23 @@ class Keyboard(
     val faceSwitchMode: String =
         selfConfig?.faceSwitch?.mode ?: TextKeyboard.FaceSwitch.INPUT_LENGTH
 
+    val isFlick: Boolean = selfConfig?.flick == true
+
+    val preeditIpa: List<Map<String, String>> = selfConfig?.preeditIpa.orEmpty()
+
+    /** Joins each three-symbol group into one IPA syllable. */
+    fun formatPreedit(code: String): String {
+        if (preeditIpa.isEmpty()) return code
+        return code.chunked(3).joinToString(" ") { group ->
+            buildString {
+                group.forEachIndexed { index, symbol ->
+                    val face = preeditIpa.getOrNull(index)
+                    append(face?.get(symbol.toString()) ?: symbol.toString())
+                }
+            }
+        }
+    }
+
     init {
         if (selfConfig != null) {
             buildFace(0)

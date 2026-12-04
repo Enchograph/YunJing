@@ -3,19 +3,132 @@ preset_keyboards:
     name: 韵镜·中古
     author: 韵镜
     ascii_mode: 0
-    width: 33.33
+    width: 24
     height: 52
-    keyboard_height: 260
-    columns: 3
+    keyboard_height: 320
+    columns: 5
     lock: true
+    flick: true
     face_switch:
       mode: input_length
+    preedit_ipa:
+    - '0': p
+      '1': pʰ
+      '2': bʱ
+      '3': m
+      '5': t
+      '6': tʰ
+      '7': dʱ
+      '8': n
+      A: ȶ
+      B: ȶʰ
+      C: ȡʱ
+      D: ȵ
+      F: ts
+      G: tsʰ
+      H: dzʱ
+      I: s
+      J: z
+      K: tʃ
+      L: tʃʰ
+      M: dʒʱ
+      N: ʃ
+      O: ʐ
+      P: tɕ
+      Q: tɕʰ
+      R: dʑʱ
+      S: ɕ
+      T: ʑ
+      U: k
+      V: kʰ
+      W: ɡʱ
+      X: ŋ
+      Z: ''
+      a: x
+      b: ɣ
+      c: ɣ
+      d: j
+      e: l
+      f: nʑ
+    - '0': i
+      '1': a
+      '2': æ
+      '5': ə
+      '6': ɐ
+      A: u
+      B: ɔ
+      C: ɑ
+      D: ɒ
+      F: ie
+      G: iwe
+      H: iə
+      K: ĭe
+      L: ĭĕ
+      M: ĭɛ
+      N: ĭa
+      O: ĭæ
+      P: ĭə
+      Q: ĭɐ
+      U: ĭu
+      V: ĭo
+      W: ĭɑ
+      X: ĭɒ
+      Z: uə
+      a: uo
+      b: uɑ
+      c: uɒ
+      e: wi
+      f: wɐ
+      g: wa
+      h: wæ
+      j: ĭwe
+      k: ĭwĕ
+      l: ĭwɛ
+      m: ĭwa
+      o: ĭwu
+      p: ĭwə
+      q: ĭwo
+      r: ĭwɐ
+      t: ĭuĕ
+      u: ĭuə
+      v: ĭuɑ
+    - '1': ˥
+      '2': ˩
+      '3': ˥˩
+      '6': i̯˥
+      '7': i̯˩
+      '8': i̯˥˩
+      B: u̯˥
+      C: u̯˩
+      D: u̯˥˩
+      G: m˥
+      H: m˩
+      I: m˥˩
+      J: p̚˩
+      L: n˥
+      M: n˩
+      N: n˥˩
+      O: t̚˩
+      Q: ŋ˥
+      R: ŋ˩
+      S: ŋ˥˩
+      T: k̚˩
     faces:
     - name: 段1
       keys:
+      - &id001
+        label: ，
+        click: ','
+        width: 14
+        height: 52
       - label: 幫
         label_symbol: '0'
         hint: ↑滂 ←並 →明
+        flick_labels:
+          center: p
+          up: pʰ
+          left: bʱ
+          right: m
         click: '0'
         swipe_up: '1'
         swipe_left: '2'
@@ -23,6 +136,11 @@ preset_keyboards:
       - label: 端
         label_symbol: '5'
         hint: ↑透 ←定 →泥
+        flick_labels:
+          center: t
+          up: tʰ
+          left: dʱ
+          right: n
         click: '5'
         swipe_up: '6'
         swipe_left: '7'
@@ -30,13 +148,34 @@ preset_keyboards:
       - label: 知
         label_symbol: A
         hint: ↑徹 ←澄 →娘
+        flick_labels:
+          center: ȶ
+          up: ȶʰ
+          left: ȡʱ
+          right: ȵ
         click: A
         swipe_up: B
         swipe_left: C
         swipe_right: D
+      - &id002
+        label: 退格
+        click: BackSpace
+        width: 14
+        height: 52
+      - &id003
+        label: 。
+        click: .
+        width: 14
+        height: 52
       - label: 精
         label_symbol: F
         hint: ↑清 ←從 →心 ↓邪
+        flick_labels:
+          center: ts
+          up: tsʰ
+          left: dzʱ
+          right: s
+          down: z
         click: F
         swipe_up: G
         swipe_left: H
@@ -45,6 +184,12 @@ preset_keyboards:
       - label: 莊
         label_symbol: K
         hint: ↑初 ←崇 →生 ↓俟
+        flick_labels:
+          center: tʃ
+          up: tʃʰ
+          left: dʒʱ
+          right: ʃ
+          down: ʐ
         click: K
         swipe_up: L
         swipe_left: M
@@ -53,14 +198,35 @@ preset_keyboards:
       - label: 章
         label_symbol: P
         hint: ↑昌 ←船 →書 ↓常
+        flick_labels:
+          center: tɕ
+          up: tɕʰ
+          left: dʑʱ
+          right: ɕ
+          down: ʑ
         click: P
         swipe_up: Q
         swipe_left: R
         swipe_right: S
         swipe_down: T
+      - &id004
+        label: 重输
+        click: Escape
+        width: 14
+        height: 52
+      - &id005
+        label: ？
+        click: '?'
+        width: 14
+        height: 52
       - label: 見
         label_symbol: U
         hint: ↑溪 ←群 →疑
+        flick_labels:
+          center: k
+          up: kʰ
+          left: ɡʱ
+          right: ŋ
         click: U
         swipe_up: V
         swipe_left: W
@@ -68,6 +234,12 @@ preset_keyboards:
       - label: 影
         label_symbol: Z
         hint: ↑曉 ←匣 →云 ↓以
+        flick_labels:
+          center: ''
+          up: x
+          left: ɣ
+          right: ɣ
+          down: j
         click: Z
         swipe_up: a
         swipe_left: b
@@ -76,8 +248,21 @@ preset_keyboards:
       - label: 來
         label_symbol: e
         hint: ↑日
+        flick_labels:
+          center: l
+          up: nʑ
         click: e
         swipe_up: f
+      - &id006
+        label: 键盘
+        click: Keyboard_switch
+        width: 14
+        height: 52
+      - &id007
+        label: ！
+        click: '!'
+        width: 14
+        height: 52
       - label: ·
         click:
           label: ·
@@ -87,35 +272,93 @@ preset_keyboards:
       - label: ·
         click:
           label: ·
+      - &id008
+        label: 菜单
+        click: Menu
+        width: 14
+        height: 52
+      - &id009
+        label: 符号
+        click: Keyboard_symbols
+        long_click: Keyboard_number
+        width: 16
+        height: 44
+      - &id010
+        label: '123'
+        click: Keyboard_number
+        width: 16
+        height: 44
+      - &id011
+        label: 空格
+        click: space
+        width: 36
+        height: 44
+      - &id012
+        click: Mode_switch
+        long_click: Menu
+        width: 16
+        height: 44
+      - &id013
+        label: 回车
+        click: Return
+        composing: Return1
+        long_click: CommitComment
+        width: 16
+        height: 44
     - name: 段2
       keys:
+      - *id001
       - label: i
         label_symbol: '0'
         hint: ↑a ←æ
+        flick_labels:
+          center: i
+          up: a
+          left: æ
         click: '0'
         swipe_up: '1'
         swipe_left: '2'
       - label: ə
         label_symbol: '5'
         hint: ↑ɐ
+        flick_labels:
+          center: ə
+          up: ɐ
         click: '5'
         swipe_up: '6'
       - label: u
         label_symbol: A
         hint: ↑ɔ ←ɑ →ɒ
+        flick_labels:
+          center: u
+          up: ɔ
+          left: ɑ
+          right: ɒ
         click: A
         swipe_up: B
         swipe_left: C
         swipe_right: D
+      - *id002
+      - *id003
       - label: ie
         label_symbol: F
         hint: ↑iwe ←iə
+        flick_labels:
+          center: ie
+          up: iwe
+          left: iə
         click: F
         swipe_up: G
         swipe_left: H
       - label: ĭe
         label_symbol: K
         hint: ↑ĭĕ ←ĭɛ →ĭa ↓ĭæ
+        flick_labels:
+          center: ĭe
+          up: ĭĕ
+          left: ĭɛ
+          right: ĭa
+          down: ĭæ
         click: K
         swipe_up: L
         swipe_left: M
@@ -124,11 +367,21 @@ preset_keyboards:
       - label: ĭə
         label_symbol: P
         hint: ↑ĭɐ
+        flick_labels:
+          center: ĭə
+          up: ĭɐ
         click: P
         swipe_up: Q
+      - *id004
+      - *id005
       - label: ĭu
         label_symbol: U
         hint: ↑ĭo ←ĭɑ →ĭɒ
+        flick_labels:
+          center: ĭu
+          up: ĭo
+          left: ĭɑ
+          right: ĭɒ
         click: U
         swipe_up: V
         swipe_left: W
@@ -136,6 +389,11 @@ preset_keyboards:
       - label: uə
         label_symbol: Z
         hint: ↑uo ←uɑ →uɒ
+        flick_labels:
+          center: uə
+          up: uo
+          left: uɑ
+          right: uɒ
         click: Z
         swipe_up: a
         swipe_left: b
@@ -143,13 +401,25 @@ preset_keyboards:
       - label: wi
         label_symbol: e
         hint: ↑wɐ ←wa →wæ
+        flick_labels:
+          center: wi
+          up: wɐ
+          left: wa
+          right: wæ
         click: e
         swipe_up: f
         swipe_left: g
         swipe_right: h
+      - *id006
+      - *id007
       - label: ĭwe
         label_symbol: j
         hint: ↑ĭwĕ ←ĭwɛ →ĭwa
+        flick_labels:
+          center: ĭwe
+          up: ĭwĕ
+          left: ĭwɛ
+          right: ĭwa
         click: j
         swipe_up: k
         swipe_left: l
@@ -157,6 +427,11 @@ preset_keyboards:
       - label: ĭwu
         label_symbol: o
         hint: ↑ĭwə ←ĭwo →ĭwɐ
+        flick_labels:
+          center: ĭwu
+          up: ĭwə
+          left: ĭwo
+          right: ĭwɐ
         click: o
         swipe_up: p
         swipe_left: q
@@ -164,14 +439,29 @@ preset_keyboards:
       - label: ĭuĕ
         label_symbol: t
         hint: ↑ĭuə ←ĭuɑ
+        flick_labels:
+          center: ĭuĕ
+          up: ĭuə
+          left: ĭuɑ
         click: t
         swipe_up: u
         swipe_left: v
+      - *id008
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013
     - name: 段3
       keys:
+      - *id001
       - label: 开尾
         label_symbol: '1'
         hint: ↑平 ←上 →去
+        flick_labels:
+          up: ˥
+          left: ˩
+          right: ˥˩
         click:
           label: 开尾
         swipe_up: '1'
@@ -180,6 +470,10 @@ preset_keyboards:
       - label: -i
         label_symbol: '6'
         hint: ↑i平 ←i上 →i去
+        flick_labels:
+          up: i̯˥
+          left: i̯˩
+          right: i̯˥˩
         click:
           label: -i
         swipe_up: '6'
@@ -188,14 +482,25 @@ preset_keyboards:
       - label: -u
         label_symbol: B
         hint: ↑u平 ←u上 →u去
+        flick_labels:
+          up: u̯˥
+          left: u̯˩
+          right: u̯˥˩
         click:
           label: -u
         swipe_up: B
         swipe_left: C
         swipe_right: D
+      - *id002
+      - *id003
       - label: 唇 -m/-p
         label_symbol: G
         hint: ↑m平 ←m上 →m去 ↓p入
+        flick_labels:
+          up: m˥
+          left: m˩
+          right: m˥˩
+          down: p̚˩
         click:
           label: 唇 -m/-p
         swipe_up: G
@@ -205,6 +510,11 @@ preset_keyboards:
       - label: 舌尖 -n/-t
         label_symbol: L
         hint: ↑n平 ←n上 →n去 ↓t入
+        flick_labels:
+          up: n˥
+          left: n˩
+          right: n˥˩
+          down: t̚˩
         click:
           label: 舌尖 -n/-t
         swipe_up: L
@@ -214,12 +524,19 @@ preset_keyboards:
       - label: 舌根 -ŋ/-k
         label_symbol: Q
         hint: ↑ŋ平 ←ŋ上 →ŋ去 ↓k入
+        flick_labels:
+          up: ŋ˥
+          left: ŋ˩
+          right: ŋ˥˩
+          down: k̚˩
         click:
           label: 舌根 -ŋ/-k
         swipe_up: Q
         swipe_left: R
         swipe_right: S
         swipe_down: T
+      - *id004
+      - *id005
       - label: ·
         click:
           label: ·
@@ -229,6 +546,8 @@ preset_keyboards:
       - label: ·
         click:
           label: ·
+      - *id006
+      - *id007
       - label: ·
         click:
           label: ·
@@ -238,3 +557,9 @@ preset_keyboards:
       - label: ·
         click:
           label: ·
+      - *id008
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013

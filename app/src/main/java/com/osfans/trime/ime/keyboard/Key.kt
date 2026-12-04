@@ -74,6 +74,7 @@ class Key(
     private val label = keyDef?.label ?: ""
     private val labelSymbol = keyDef?.labelSymbol ?: ""
     val hint: String = keyDef?.hint ?: ""
+    val flickLabels: TextKeyboard.FlickLabels? = keyDef?.flickLabels
     val popup = keyDef?.popup ?: emptyList()
 
     val keyTextSize: Float = keyDef?.keyTextSize ?: 0f

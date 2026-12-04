@@ -41,6 +41,8 @@ data class TextKeyboard(
     val keys: List<TextKey> = emptyList(),
     val faces: List<Face> = emptyList(),
     val faceSwitch: FaceSwitch = FaceSwitch(),
+    val flick: Boolean = false,
+    val preeditIpa: List<Map<String, String>> = emptyList(),
 ) {
     enum class LabelTransform {
         NONE,
@@ -72,6 +74,15 @@ data class TextKeyboard(
     }
 
     @Serializable
+    data class FlickLabels(
+        val center: String = "",
+        val left: String = "",
+        val right: String = "",
+        val up: String = "",
+        val down: String = "",
+    )
+
+    @Serializable
     data class TextKey(
         val width: Float = 0f,
         val height: Float = 0f,
@@ -80,6 +91,7 @@ data class TextKeyboard(
         val label: String = "",
         val labelSymbol: String = "",
         val hint: String = "",
+        val flickLabels: FlickLabels? = null,
         val sendBindings: Boolean = true,
         val keyTextSize: Float = 0f,
         val symbolTextSize: Float = 0f,

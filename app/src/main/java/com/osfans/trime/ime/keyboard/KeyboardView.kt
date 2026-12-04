@@ -8,6 +8,8 @@ package com.osfans.trime.ime.keyboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Rect
+import android.os.Build
 import android.widget.FrameLayout
 import androidx.core.view.children
 import com.osfans.trime.data.prefs.AppPrefs
@@ -29,6 +31,20 @@ class KeyboardView(
 ) : FrameLayout(context) {
 
     private val keys get() = keyboard.keys
+
+    private val flickGuidePopup by lazy { FlickGuidePopup(this, context) }
+
+    fun showFlickGuide(key: Key) {
+        key.flickLabels?.let { flickGuidePopup.show(key, it) }
+    }
+
+    fun updateFlickGuide(direction: KeyBehavior) {
+        flickGuidePopup.update(direction)
+    }
+
+    fun hideFlickGuide() {
+        flickGuidePopup.dismiss()
+    }
 
     internal val labelEnter: String
         get() = enterKeyDisplay.keyLabel
@@ -55,7 +71,45 @@ class KeyboardView(
     }
 
     /** Rebuilds the child views after the keyboard switched to another face. */
-    fun rebuildKeyViews() = buildKeyViews()
+    fun rebuildKeyViews() {
+        hideFlickGuide()
+        buildKeyViews()
+        updateGestureExclusion()
+    }
+
+    override fun onLayout(
+        changed: Boolean,
+        left: Int,
+        top: Int,
+        right: Int,
+        bottom: Int,
+    ) {
+        super.onLayout(changed, left, top, right, bottom)
+        updateGestureExclusion()
+    }
+
+    /**
+     * Flick keys use the four edge directions, so the keyboard must not let
+     * the system back/home edge gestures consume them. Registration is
+     * per-key; Android clamps the list to its own exclusion budget.
+     */
+    private fun updateGestureExclusion() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            systemGestureExclusionRects =
+                if (keyboard.isFlick) {
+                    keys.map {
+                        Rect(
+                            it.x - it.extraWidthLeft,
+                            it.y,
+                            it.x + it.width + it.extraWidthRight,
+                            it.y + it.height,
+                        )
+                    }
+                } else {
+                    emptyList()
+                }
+        }
+    }
 
     private fun createKeyView(index: Int, key: Key): KeyView = KeyView(context, theme, key, keyboard, this, keyboardActionListener).apply {
         id = index
@@ -103,6 +157,7 @@ class KeyboardView(
         get() = keyboard.mShiftKey?.isOn == true
 
     fun onDetach() {
+        hideFlickGuide()
         popup.dismissAll()
     }
 }

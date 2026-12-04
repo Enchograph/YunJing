@@ -63,6 +63,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
     var isRepeatable = false
     var isSlideCursor = false
     var isSlideDelete = false
+    var isFlick = false
 
     var hasLongPress = false
     var hasDouble = false
@@ -118,7 +119,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
 
                 onMove?.invoke(x, y, isLongPressed)
 
-                if ((isSlideCursor || isSlideDelete) && onSlide != null && !isLongPressed && swipeTravel > 0) {
+                if (!isFlick && (isSlideCursor || isSlideDelete) && onSlide != null && !isLongPressed && swipeTravel > 0) {
                     if (!slideActivated) {
                         if (abs(dx) >= swipeTravel) {
                             slideActivated = true
@@ -139,7 +140,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
                     val behavior = detectSwipe(dx, dy)
                     if (behavior != lastSwipeBehavior) {
                         lastSwipeBehavior = behavior
-                        if (behavior != KeyBehavior.CLICK) {
+                        if (behavior != KeyBehavior.CLICK || isFlick) {
                             onSwipe?.invoke(behavior)
                         }
                     }
@@ -264,9 +265,10 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
             0f
         }
 
+        val travel = if (isFlick) FLICK_TRAVEL_DP * resources.displayMetrics.density else swipeTravel.toFloat()
         val isSwipe =
-            (swipeTravel > 0 && distance >= swipeTravel) ||
-                (swipeVelocity > 0 && velocity >= swipeVelocity)
+            (travel > 0 && distance >= travel) ||
+                (!isFlick && swipeVelocity > 0 && velocity >= swipeVelocity)
         swipeTriggered = isSwipe
 
         if (!isSwipe) return KeyBehavior.CLICK
@@ -321,6 +323,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
     }
 
     companion object {
+        private const val FLICK_TRAVEL_DP = 12f
         private val swipeTravel by AppPrefs.defaultInstance().keyboard.swipeTravel
         private val swipeVelocity by AppPrefs.defaultInstance().keyboard.swipeVelocity
         private val longPressTimeout by AppPrefs.defaultInstance().keyboard.longPressTimeout
