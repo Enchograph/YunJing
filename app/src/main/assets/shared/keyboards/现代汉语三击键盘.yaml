@@ -12,6 +12,7 @@ preset_keyboards:
     key_border: 0
     columns: 5
     lock: true
+    reset_ascii_mode: true
     flick: true
     face_switch:
       mode: input_length

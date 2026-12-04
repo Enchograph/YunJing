@@ -1317,6 +1317,8 @@ preset_keyboards:
     __include: /preset_keyboards/qwerty0
     name: 自然码双拼
     author: 韵镜
+    ascii_mode: 0
+    reset_ascii_mode: true
     lock: true
   english:
     __include: /preset_keyboards/qwerty0
@@ -1329,6 +1331,8 @@ preset_keyboards:
     __include: /preset_keyboards/qwerty0
     name: 日本語
     author: 韵镜
+    ascii_mode: 0
+    reset_ascii_mode: true
     lock: true
   qwerty_:
     name: 預設30鍵
